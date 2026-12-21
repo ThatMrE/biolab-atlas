@@ -8,7 +8,7 @@ Interactive world map of community biotech, DIYbio, and open science labs.
 - Biopunk Lab global map
 - Web research for labs founded 2023+
 
-**Current dataset:** 124 labs across 7 regions and ~45 countries.
+**Current dataset:** 142 labs across 7 regions and 40 countries.
 
 ## Netlify deploy
 
@@ -22,18 +22,18 @@ The site is `index.html` plus `netlify.toml`. There is no build step and no env 
 
 The **Submit** tab is a Netlify form named `lab-submission`. Each submission goes to the Netlify dashboard under **Forms → lab-submission**. Fields: name, city, country, url, desc, founded, region, capabilities, email (optional), plus the lat/lng from the geocoder. A hidden honeypot field (`bot-field`) and Akismet filter spam.
 
-The submitter also sees their lab on their own map at once (kept in `localStorage`). Other visitors see it only after you add it to `LABS`.
+The submitter also sees their lab on their own map at once (kept in `localStorage`). Other visitors see it only after you add it to the lab data.
 
 To get an email for each submission, set it in Netlify: **Forms → Form notifications → Add notification → Email notification**.
 
-To publish a submission, copy it into the `LABS` array in `index.html` and push.
+To publish a submission, copy it into the lab JSON in `index.html` and push.
 
 ## Editing the lab dataset
 
-The lab list lives inside the HTML file as a JSON array assigned to `const LABS`. To edit:
+The lab list lives in `index.html` as a JSON array. To edit:
 
-1. Find `const LABS = [` in the file
-2. Edit/add/remove entries
+1. Find `id="lab-data"` in the file
+2. Edit, add, or remove entries in that JSON array
 3. Each entry needs: `name`, `city`, `country`, `region`, `lat`, `lng`, `sources` (array)
 4. Optional: `url`, `desc`, `founded`, `status` (e.g. `"dormant"`)
 
@@ -49,3 +49,26 @@ The submission form uses OpenStreetMap's Nominatim service to convert city/count
 ## Aesthetic
 
 Biopunk dark theme: Space Mono + Syne, acid green (#00ff41) + orange (#ff6b00), scanline overlay, inverted dark map tiles. Edit `:root` CSS variables at the top of the file to retheme.
+
+## Files
+
+The site is one page, `index.html`. `biolab-atlas_1.html` was an older copy of that page, so we removed it. `netlify.toml` redirects old file names to `/`.
+
+## Performance
+
+Map CSS sits in the page. The map libraries use `defer`. The page requests map tiles first, then reads the lab JSON and draws markers. Fonts load after the first tiles, so font files do not block the map.
+
+## Security headers
+
+`netlify.toml` sets these headers on each response:
+
+- `X-Frame-Options`
+- `X-Content-Type-Options`
+- `Referrer-Policy`
+- `Permissions-Policy`
+
+## License
+
+The code is MIT. See `LICENSE`.
+
+Map tiles come from OpenStreetMap contributors. Space Mono and Syne use the SIL Open Font License. Leaflet uses BSD-2-Clause. Leaflet.markercluster uses MIT. Copies of those licenses are in `fonts/` and `vendor/`.
