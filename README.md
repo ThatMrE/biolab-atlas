@@ -44,7 +44,9 @@ Valid `region` values: `USA-EAST`, `USA-WEST`, `Americas`, `Europe`, `Asia`, `Af
 
 ## Geocoding new entries
 
-The submission form uses OpenStreetMap's Nominatim service to convert city/country into lat/lng. Their usage policy asks for ≤1 request/second and a UA identifying the app. For high volume, host your own Nominatim or swap in another geocoder.
+The submission form converts city/country into lat/lng with OpenStreetMap's Nominatim service. Their usage policy asks for ≤1 request/second. Nominatim sometimes blocks whole networks. When Nominatim refuses or takes more than 6 seconds, the form asks the Open-Meteo geocoding API instead.
+
+Open-Meteo searches by city name only, so the form keeps the first result in the country the submitter typed. Common short names (USA, UK, Korea) map to country codes in `COUNTRY_CODES` in `index.html`. If no result matches the country, the submission still goes through with an empty lat/lng, and you place the lab by hand.
 
 ## Aesthetic
 
