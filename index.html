@@ -838,7 +838,7 @@
       Activity statuses come from a May 2026 verification pass: we checked about 40 labs individually through web fetch and search. URL-pattern heuristics classified the rest. Click any marker to see the evidence cited for its status. If you spot stale data, submit a correction with the same lab name and we'll merge it.
     </p>
     <p style="font-size:10px;color:var(--text-dim);line-height:1.6;margin-top:14px;border-top:1px solid var(--border);padding-top:14px;">
-      Geocoding via OpenStreetMap Nominatim. Map tiles via OSM. Built for the Biopunk community.
+      Geocoding via OpenStreetMap Nominatim, with Open-Meteo as backup. Map tiles via OSM. Built for the Biopunk community.
     </p>
   </div>
 </aside>
@@ -1251,17 +1251,52 @@ function toast(msg, isErr) {
   setTimeout(() => t.remove(), 4000);
 }
 
-async function geocode(city, country) {
-  // Nominatim — please respect their usage policy (1 req/sec, identify yourself).
+const GEOCODE_TIMEOUT_MS = 6000;
+const COUNTRY_CODES = {
+  usa: 'US', us: 'US', 'united states of america': 'US', america: 'US',
+  uk: 'GB', britain: 'GB', 'great britain': 'GB', england: 'GB', scotland: 'GB', wales: 'GB', 'northern ireland': 'GB',
+  korea: 'KR', 'south korea': 'KR', 'republic of korea': 'KR', russia: 'RU', 'russian federation': 'RU',
+  czechia: 'CZ', 'czech republic': 'CZ', holland: 'NL', uae: 'AE', 'hong kong': 'HK', taiwan: 'TW', vietnam: 'VN'
+};
+const normCountry = s => (s || '').toLowerCase().replace(/\./g, '').trim();
+
+async function fetchJson(url) {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), GEOCODE_TIMEOUT_MS);
+  try {
+    const r = await fetch(url, { headers: { 'Accept': 'application/json' }, signal: ctl.signal });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return await r.json();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function geocodeNominatim(city, country) {
+  // Nominatim usage policy: at most 1 request per second.
   const q = encodeURIComponent(city + ', ' + country);
-  const url = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + q;
-  const r = await fetch(url, {
-    headers: { 'Accept': 'application/json' }
-  });
-  if (!r.ok) throw new Error('Geocoding failed');
-  const data = await r.json();
+  const data = await fetchJson('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + q);
   if (!data || !data.length) throw new Error('Location not found');
   return { lat: parseFloat(data[0].lat), lng: parseFloat(data[0].lon) };
+}
+
+// Open-Meteo matches the city name only, so the country is checked here.
+// No country match means no guess: the curator places the lab by hand.
+async function geocodeOpenMeteo(city, country) {
+  const data = await fetchJson('https://geocoding-api.open-meteo.com/v1/search?count=10&language=en&format=json&name=' + encodeURIComponent(city));
+  const want = normCountry(country);
+  const code = COUNTRY_CODES[want] || (want.length === 2 ? want.toUpperCase() : null);
+  const hit = (data.results || []).find(r => r.country_code === code || normCountry(r.country) === want);
+  if (!hit) throw new Error('Location not found');
+  return { lat: hit.latitude, lng: hit.longitude };
+}
+
+async function geocode(city, country) {
+  try {
+    return await geocodeNominatim(city, country);
+  } catch (err) {
+    return await geocodeOpenMeteo(city, country);
+  }
 }
 
 const subForm = document.getElementById('sub-form');
