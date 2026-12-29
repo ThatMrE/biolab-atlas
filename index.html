@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GLOBAL BIOLAB MAP // Community Biotech Atlas</title>
-<meta name="description" content="A living atlas of DIYbio, community biotech, and open science labs worldwide. Submit yours.">
+<meta name="description" content="Find lab space anywhere: community labs, incubators, and shared benches, with prices, contacts, and how to join.">
 <link rel="canonical" href="https://global-biolab-atlas.netlify.app/">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0a0e0a">
@@ -16,7 +16,7 @@
 <meta property="og:site_name" content="Global Biolab Atlas">
 <meta property="og:url" content="https://global-biolab-atlas.netlify.app/">
 <meta property="og:title" content="Global Biolab Atlas">
-<meta property="og:description" content="A living atlas of DIYbio, community biotech, and open science labs worldwide. Submit yours.">
+<meta property="og:description" content="Find lab space anywhere: community labs, incubators, and shared benches, with prices, contacts, and how to join.">
 <meta property="og:image" content="https://global-biolab-atlas.netlify.app/og.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
 <meta property="og:image:alt" content="Global Biolab Atlas on a dark world map">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Global Biolab Atlas">
-<meta name="twitter:description" content="A living atlas of DIYbio, community biotech, and open science labs worldwide. Submit yours.">
+<meta name="twitter:description" content="Find lab space anywhere: community labs, incubators, and shared benches, with prices, contacts, and how to join.">
 <meta name="twitter:image" content="https://global-biolab-atlas.netlify.app/og.png">
 <meta name="twitter:image:alt" content="Global Biolab Atlas on a dark world map">
 <link rel="preconnect" href="https://tile.openstreetmap.org">
@@ -70,6 +70,9 @@
     --acid-rgb: 0,255,65;
     --orange-rgb: 255,107,0;
     --shadow-pop: 0 8px 32px rgba(0,0,0,0.6);
+    --k-cowork: #ffc800;
+    --k-incubator: #ff6b00;
+    --k-park: #b794ff;
   }
   [data-theme="light"] {
     --bg: #f5f1e6;
@@ -90,6 +93,9 @@
     --acid-rgb: 13,107,46;
     --orange-rgb: 176,66,0;
     --shadow-pop: 0 4px 16px rgba(0,0,0,0.12);
+    --k-cowork: #8a6a00;
+    --k-incubator: #b04200;
+    --k-park: #5b248c;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { color-scheme: dark; background: #0a0e0a; }
@@ -243,11 +249,11 @@
     border-bottom: 2px solid transparent;
     color: var(--text-dim);
     font-family: 'Space Mono', monospace;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    padding: 12px 8px;
+    padding: 12px 2px;
     cursor: pointer;
     transition: color 0.15s, border-color 0.15s, background-color 0.15s;
   }
@@ -370,6 +376,7 @@
   .ls-Biopunk { color: var(--acid); border-color: var(--acid); }
   .ls-Recent { color: #d8d8d8; border-color: #4a5a4a; }
   .ls-Community { color: #00d4ff; border-color: #00d4ff; }
+  .ls-Survey { color: var(--text-dim); border-color: var(--border-hot); }
 
   .lab-item.dormant .ln::after { content: " ⬡ DORMANT"; color: var(--orange); font-size: 9px; letter-spacing: 0.1em; margin-left: 6px; }
   .lab-item.dead .ln::after { content: " ✕ DEAD"; color: var(--danger); font-size: 9px; letter-spacing: 0.1em; margin-left: 6px; }
@@ -420,11 +427,20 @@
     transition: transform 0.15s;
   }
   .lab-marker:hover { transform: scale(1.4); }
-  .lab-marker.htgaa { background: var(--orange); box-shadow: 0 0 0 1px var(--orange), 0 0 14px rgba(var(--orange-rgb), 0.6); }
   .lab-marker.community { background: #00d4ff; box-shadow: 0 0 0 1px #00d4ff, 0 0 14px rgba(0,212,255,0.6); }
   .lab-marker.dormant { background: var(--orange); opacity: 0.5; box-shadow: 0 0 0 1px var(--orange), 0 0 6px rgba(var(--orange-rgb), 0.3); border-color: var(--bg-3); }
   .lab-marker.dead { background: var(--danger); opacity: 0.35; box-shadow: none; border-color: var(--bg-3); width: 10px; height: 10px; }
   .lab-marker.uncertain { background: var(--text-dim); opacity: 0.45; box-shadow: none; border-color: var(--bg-3); }
+
+  /* Marker shape and colour show the kind of space. Shape carries the same meaning without colour. */
+  .lab-marker.k-cowork { background: var(--k-cowork); border-radius: 2px; box-shadow: 0 0 0 1px var(--k-cowork), 0 0 14px color-mix(in srgb, var(--k-cowork) 60%, transparent); }
+  .lab-marker.k-incubator { background: var(--k-incubator); border-radius: 2px; transform: rotate(45deg); box-shadow: 0 0 0 1px var(--k-incubator), 0 0 14px color-mix(in srgb, var(--k-incubator) 60%, transparent); }
+  .lab-marker.k-incubator:hover { transform: rotate(45deg) scale(1.4); }
+  .lab-marker.k-park { background: var(--bg); border: 4px solid var(--k-park); box-shadow: 0 0 14px color-mix(in srgb, var(--k-park) 60%, transparent); }
+  .key { display: inline-block; width: 11px; height: 11px; margin-right: 8px; vertical-align: middle; border-radius: 50%; background: var(--acid); }
+  .key.k-cowork { background: var(--k-cowork); border-radius: 1px; }
+  .key.k-incubator { background: var(--k-incubator); border-radius: 1px; transform: rotate(45deg) scale(0.86); }
+  .key.k-park { background: transparent; border: 3px solid var(--k-park); }
 
   /* Marker cluster styling */
   .marker-cluster-small, .marker-cluster-medium, .marker-cluster-large {
@@ -499,6 +515,41 @@
     font-weight: 700;
   }
   .pop-link:hover { background: var(--orange); }
+  .pop-kind { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .pop-price { border: 1px solid var(--border-hot); padding: 7px 9px; margin: 8px 0; }
+  .pop-price b { font-family: 'Syne', sans-serif; font-size: 15px; color: var(--acid); }
+  .pop-price.estimate { border-style: dashed; }
+  .pop-price.estimate b { color: var(--text); }
+  .pop-price span { display: block; font-size: 10px; color: var(--text-dim); line-height: 1.45; }
+  .pop-price a, .pop-contact a, .pop-more a { color: var(--acid); overflow-wrap: anywhere; }
+  .pop-h { font-size: 9.5px; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 700; color: var(--orange); margin: 10px 0 3px; }
+  .pop-join { font-size: 11.5px; }
+  .pop-contact { font-size: 11px; line-height: 1.7; }
+  .pop-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .pop-link.alt { background: transparent; color: var(--acid) !important; box-shadow: inset 0 0 0 1px var(--acid); }
+  .pop-link.alt:hover { color: var(--bg) !important; background: var(--orange); box-shadow: none; }
+  .pop-more { margin-top: 10px; font-size: 10px; color: var(--text-dim); }
+  .pop-more summary { cursor: pointer; letter-spacing: 0.06em; }
+  .pop-more ul { margin: 5px 0 5px 14px; }
+  .lp { display: block; font-size: 10.5px; color: var(--acid); margin-top: 2px; }
+  .lp.estimate { color: var(--text-dim); }
+  .list-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 10px; color: var(--text-dim); margin-bottom: 4px; }
+  .list-bar button, .more-btn { background: transparent; border: 1px solid var(--border-hot); color: var(--acid); font: 700 10px 'Space Mono', monospace; padding: 5px 8px; cursor: pointer; }
+  .list-bar button:hover, .more-btn:hover { border-color: var(--acid); }
+  .more-btn { width: 100%; margin: 12px 0; padding: 10px; }
+  .hint { font-size: 10px; color: var(--text-dim); margin-top: 6px; line-height: 1.5; }
+  .route-btn { background: none; border: 0; border-bottom: 1px solid var(--acid); color: var(--acid); font: inherit; padding: 0; cursor: pointer; }
+  .guide h2 { color: var(--acid); font-size: 15px; margin-bottom: 10px; }
+  .guide h3 { color: var(--orange); font-size: 12px; margin: 18px 0 6px; }
+  .guide p, .guide li { font-size: 11.5px; line-height: 1.6; }
+  .guide ol, .guide ul { padding-left: 18px; margin: 4px 0 8px; }
+  .guide li { margin-bottom: 4px; }
+  .guide a { color: var(--acid); }
+  .guide table { width: 100%; border-collapse: collapse; font-size: 10.5px; margin: 8px 0; font-variant-numeric: tabular-nums; }
+  .guide th, .guide td { text-align: left; padding: 5px 4px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .guide th { color: var(--text-dim); font-weight: 700; }
+  .guide td:not(:first-child), .guide th:not(:first-child) { text-align: right; width: 35%; }
+  .guide td small { display: block; color: var(--text-dim); }
   .pop-srcs { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 6px; }
 
   /* Toasts */
@@ -625,6 +676,9 @@
     outline-offset: -3px;
   }
   .chk:focus-visible,
+  .list-bar button:focus-visible,
+  .more-btn:focus-visible,
+  .pop-more summary:focus-visible,
   button.cta:focus-visible,
   .theme-toggle:focus-visible {
     outline: 2px solid var(--orange);
@@ -705,12 +759,13 @@
 <aside id="sidebar">
   <div class="side-head">
     <div class="logo">GLOBAL <span class="glyph">▶</span> BIOLAB <span class="glyph">◢</span> ATLAS</div>
-    <div class="tag">// Community biotech worldwide</div>
+    <div class="tag">// Find a lab bench, anywhere</div>
   </div>
 
   <div class="tabs" role="tablist" aria-label="Atlas sections">
     <button type="button" class="tab active" id="tab-browse" role="tab" aria-selected="true" aria-controls="panel-browse" data-tab="browse">Browse</button>
     <button type="button" class="tab" id="tab-filter" role="tab" aria-selected="false" aria-controls="panel-filter" data-tab="filter" tabindex="-1">Filter</button>
+    <button type="button" class="tab" id="tab-guide" role="tab" aria-selected="false" aria-controls="panel-guide" data-tab="guide" tabindex="-1">Guide</button>
     <button type="button" class="tab" id="tab-submit" role="tab" aria-selected="false" aria-controls="panel-submit" data-tab="submit" tabindex="-1">Submit</button>
     <button type="button" class="tab" id="tab-about" role="tab" aria-selected="false" aria-controls="panel-about" data-tab="about" tabindex="-1">About</button>
   </div>
@@ -718,22 +773,46 @@
   <div class="panel" id="panel-browse" role="tabpanel" aria-labelledby="tab-browse">
     <div class="field">
       <label for="search">Search labs</label>
-      <input type="text" id="search" placeholder="lab name, city, country…" autocomplete="off">
+      <input type="text" id="search" placeholder="lab, city, country, operator…" autocomplete="off">
     </div>
-    <div id="lablist" class="lab-list" aria-label="Matching labs"></div>
+    <div class="field">
+      <label for="sort">Sort by</label>
+      <select id="sort">
+        <option value="name">Name</option>
+        <option value="price">Monthly price, low to high</option>
+        <option value="near">Closest to the map centre</option>
+      </select>
+    </div>
+    <div class="list-bar"><span id="list-count" aria-live="polite"></span><button type="button" id="csv-btn">Download CSV</button></div>
+    <div id="lablist" class="lab-list" aria-label="Matching labs"><div class="loading">Loading labs</div></div>
   </div>
 
   <div class="panel" id="panel-filter" role="tabpanel" aria-labelledby="tab-filter" style="display:none" hidden>
     <div class="field">
-      <label>Source</label>
-      <div class="checks" id="src-checks">
-        <button type="button" class="chk on" data-source="HTGAA" aria-pressed="true">HTGAA</button>
-        <button type="button" class="chk on" data-source="DIYbio" aria-pressed="true">DIYbio.org</button>
-        <button type="button" class="chk on" data-source="DIYbiosphere" aria-pressed="true">DIYbiosphere</button>
-        <button type="button" class="chk on" data-source="Biopunk" aria-pressed="true">Biopunk Lab</button>
-        <button type="button" class="chk on" data-source="Recent" aria-pressed="true">Recent (2023+)</button>
-        <button type="button" class="chk on" data-source="Community" aria-pressed="true">Community</button>
+      <label>Kind of space</label>
+      <div class="checks" id="type-checks">
+        <button type="button" class="chk on" data-type="community-lab" aria-pressed="true">Community lab</button>
+        <button type="button" class="chk on" data-type="coworking-lab" aria-pressed="true">Coworking lab</button>
+        <button type="button" class="chk on" data-type="incubator" aria-pressed="true">Incubator</button>
+        <button type="button" class="chk on" data-type="university-incubator" aria-pressed="true">University incubator</button>
+        <button type="button" class="chk on" data-type="accelerator" aria-pressed="true">Accelerator</button>
+        <button type="button" class="chk on" data-type="science-park" aria-pressed="true">Science park</button>
+        <button type="button" class="chk on" data-type="shared-facility" aria-pressed="true">Shared facility</button>
+        <button type="button" class="chk on" data-type="cloud-lab" aria-pressed="true">Cloud lab</button>
       </div>
+    </div>
+    <div class="field">
+      <label for="max-price">Highest monthly price (US$)</label>
+      <select id="max-price">
+        <option value="">Any, or not known</option>
+        <option value="150">150</option>
+        <option value="500">500</option>
+        <option value="1000">1,000</option>
+        <option value="2000">2,000</option>
+        <option value="4000">4,000</option>
+      </select>
+      <div class="checks" style="margin-top:8px"><button type="button" class="chk" id="sourced-only" aria-pressed="false">Hide our estimates</button></div>
+      <p class="hint">A price covers one month of a bench, a membership, a private lab, or 200 sq ft of lab. The lab card says which. A dashed box marks an estimate.</p>
     </div>
     <div class="field">
       <label>Region</label>
@@ -761,9 +840,89 @@
       <div class="checks" id="cap-checks">
         <button type="button" class="chk" data-capability="tissue-culture" aria-pressed="false">🧬 Tissue Culture</button>
         <button type="button" class="chk" data-capability="bsl2" aria-pressed="false">☣ BSL-2</button>
+        <button type="button" class="chk" data-capability="chemistry" aria-pressed="false">Chemistry</button>
+        <button type="button" class="chk" data-capability="private-labs" aria-pressed="false">Private labs</button>
+        <button type="button" class="chk" data-capability="fermentation" aria-pressed="false">Fermentation</button>
+        <button type="button" class="chk" data-capability="food" aria-pressed="false">Food</button>
+        <button type="button" class="chk" data-capability="gmp" aria-pressed="false">GMP</button>
+        <button type="button" class="chk" data-capability="vivarium" aria-pressed="false">Vivarium</button>
+      </div>
+    </div>
+    <div class="field">
+      <label>Source</label>
+      <div class="checks" id="src-checks">
+        <button type="button" class="chk on" data-source="HTGAA" aria-pressed="true">HTGAA</button>
+        <button type="button" class="chk on" data-source="DIYbio" aria-pressed="true">DIYbio.org</button>
+        <button type="button" class="chk on" data-source="DIYbiosphere" aria-pressed="true">DIYbiosphere</button>
+        <button type="button" class="chk on" data-source="Biopunk" aria-pressed="true">Biopunk Lab</button>
+        <button type="button" class="chk on" data-source="Recent" aria-pressed="true">Recent (2023+)</button>
+        <button type="button" class="chk on" data-source="Community" aria-pressed="true">Community</button>
+        <button type="button" class="chk on" data-source="Survey" aria-pressed="true">2026 survey</button>
       </div>
     </div>
     <button type="button" class="cta orange" id="reset-filters">Reset Filters</button>
+  </div>
+
+  <div class="panel guide" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" style="display:none" hidden>
+    <h2>// How to get a bench</h2>
+    <p>Pick the route that fits you. Then open <b>Filter</b>, choose a kind of space and a price, and use the <b>Sign up</b> button on each lab.</p>
+
+    <h3>You are one person with a project</h3>
+    <ol>
+      <li>Join a <button type="button" class="route-btn" data-route="community-lab">community lab</button>. Most cost US$25 to US$135 a month and work at Biosafety Level 1.</li>
+      <li>Expect a tour, a safety class, and a short project review before you start.</li>
+      <li>For BSL-2 work or human samples, plan to need a company or a host institution.</li>
+    </ol>
+
+    <h3>You have a new company and little money</h3>
+    <ol>
+      <li>Register the company and get a quote for liability insurance. Most incubators ask for both.</li>
+      <li>Look for a <button type="button" class="route-btn" data-route="coworking-lab,incubator,university-incubator">shared bench</button>. Ask for the monthly rate, the fee per person, and the deposit.</li>
+      <li>Apply for a free bench at the same time. The next section lists programs.</li>
+    </ol>
+
+    <h3>You have funding and a team</h3>
+    <ol>
+      <li>Compare a private room in an <button type="button" class="route-btn" data-route="incubator,coworking-lab">incubator</button> with a unit in a <button type="button" class="route-btn" data-route="science-park">science park</button>.</li>
+      <li>Drug company labs (JLABS, Lilly Gateway Labs, Bayer Co.Lab) choose by scientific fit. Send a deck with no confidential data.</li>
+      <li>Ask for a free month. About a third of lab space in Boston and the Bay Area was empty in early 2026, <a href="https://labweave.co/blog/lab-bench-rent-cost" target="_blank" rel="noopener noreferrer">Labweave reports</a>.</li>
+    </ol>
+
+    <h3>You are at a university</h3>
+    <ol>
+      <li>Start with the <button type="button" class="route-btn" data-route="university-incubator">university incubator</button> or the core facility on your campus.</li>
+      <li>Ask who owns the results before you use a university bench.</li>
+    </ol>
+
+    <h3>You need a few experiments, not a bench</h3>
+    <ol>
+      <li>Use a <button type="button" class="route-btn" data-route="cloud-lab,shared-facility">cloud lab or shared facility</button> and pay for each run.</li>
+      <li>Below about one bench day a week, this often costs less than rent.</li>
+    </ol>
+
+    <h2 style="margin-top:22px">// Ways to pay less</h2>
+    <ul>
+      <li><a href="https://www.labcentral.org/startup-support/golden-tickets" target="_blank" rel="noopener noreferrer">LabCentral golden tickets</a>: a sponsor pays for your space. Each ticket is a US$50,000 credit.</li>
+      <li><a href="https://www.labcentral.org/events-and-media/blog/labcentral-first-a-new-opportunity-for-first-timers" target="_blank" rel="noopener noreferrer">LabCentral First</a>: six free months on one bench for some first-time founders.</li>
+      <li><a href="https://mbcbiolabs.com/golden-ticket/" target="_blank" rel="noopener noreferrer">MBC BioLabs golden tickets</a>: a free year of lab space. Rounds open during the year.</li>
+      <li><a href="https://labweave.co/labs/funding" target="_blank" rel="noopener noreferrer">Vouchers and grants</a>: Labweave tracks public money that pays for lab time.</li>
+      <li><a href="https://seedinglabs.org/information-for-applicants/" target="_blank" rel="noopener noreferrer">Seeding Labs</a>: donated equipment for universities in lower-income countries. The institution applies and pays a fee.</li>
+    </ul>
+
+    <h2 style="margin-top:22px">// Before you apply</h2>
+    <ul>
+      <li>One page on the project, with no confidential data.</li>
+      <li>A list of organisms, cell lines, and chemicals, with the biosafety level of each.</li>
+      <li>Company papers and proof of liability insurance.</li>
+      <li>Money for one month of deposit and one month of rent.</li>
+    </ul>
+    <p>Ask these questions on the tour: Which equipment does the price include? Who takes the waste? What is the notice period? Does the operator own the building, or does its own lease end soon?</p>
+
+    <h2 style="margin-top:22px">// What a bench costs</h2>
+    <p>These are the ranges behind our estimates, in US dollars a month. Each range shows how many real prices sit behind it.</p>
+    <div id="guide-prices"></div>
+    <p><b>Price from the operator</b> or <b>from a third party</b>: we read the number on a page, and the lab card links to it. <b>Worked out</b>: we multiplied the published rent by 200 sq ft (18.6 sq m), which is about one bench and its floor. <b>Estimate</b>: the lab prints no price, so we show the range for similar spaces nearby. With six or more prices we show the middle half. With three to five we show the full range. With fewer we show nothing.</p>
+    <p>Taxes, deposits, and fees per person come on top. BioLabs sites charge US$200 to US$500 a month for each person. We converted other currencies at the European Central Bank rate of 28 December 2026.</p>
   </div>
 
   <div class="panel" id="panel-submit" role="tabpanel" aria-labelledby="tab-submit" style="display:none" hidden>
@@ -779,6 +938,22 @@
       <div class="field"><label for="sub-city">City *</label><input type="text" id="sub-city" name="city" placeholder="e.g. Sunnyvale" required maxlength="80" autocomplete="address-level2"></div>
       <div class="field"><label for="sub-country">Country *</label><input type="text" id="sub-country" name="country" placeholder="e.g. USA" required maxlength="60" autocomplete="country-name"></div>
       <div class="field"><label for="sub-url">Website / Link</label><input type="url" id="sub-url" name="url" placeholder="https://…" maxlength="300" inputmode="url"></div>
+      <div class="field">
+        <label for="sub-type">Kind of space *</label>
+        <select id="sub-type" name="type" required>
+          <option value="community-lab" selected>Community lab</option>
+          <option value="coworking-lab">Coworking lab</option>
+          <option value="incubator">Incubator</option>
+          <option value="university-incubator">University incubator</option>
+          <option value="accelerator">Accelerator</option>
+          <option value="science-park">Science park</option>
+          <option value="shared-facility">Shared facility</option>
+          <option value="cloud-lab">Cloud lab</option>
+        </select>
+      </div>
+      <div class="field"><label for="sub-price">Price for a bench or membership</label><input type="text" id="sub-price" name="price" placeholder="e.g. US$100 per month" maxlength="120" autocomplete="off"></div>
+      <div class="field"><label for="sub-join">How to join</label><input type="text" id="sub-join" name="join" placeholder="Sign-up page or steps" maxlength="300" autocomplete="off"></div>
+      <div class="field"><label for="sub-contact">Lab contact email</label><input type="email" id="sub-contact" name="lab_contact" placeholder="info@lab.org" maxlength="200" autocomplete="off"></div>
       <div class="field"><label for="sub-desc">Description</label><textarea id="sub-desc" name="desc" placeholder="A short blurb about what makes this lab interesting…" maxlength="1000"></textarea></div>
       <div class="field"><label for="sub-founded">Year Founded</label><input type="number" id="sub-founded" name="founded" placeholder="2025" min="1900" max="2030" inputmode="numeric"></div>
       <div class="field">
@@ -806,50 +981,54 @@
     </form>
   </div>
 
-  <div class="panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about" style="display:none" hidden>
-    <h2 style="color:var(--acid);font-size:15px;margin-bottom:10px;">// The Biolab Atlas</h2>
-    <p style="font-size:11.5px;color:var(--text-dim);line-height:1.6;margin-bottom:14px;">
-      A living map of community biotech, DIYbio, and open science labs worldwide.
+  <div class="panel guide" id="panel-about" role="tabpanel" aria-labelledby="tab-about" style="display:none" hidden>
+    <h2>// The Biolab Atlas</h2>
+    <p>A map of places where you can rent, borrow, or share lab space: community labs, incubators, coworking labs, science parks, and cloud labs.</p>
+    <h3>Map markers</h3>
+    <p>
+      <span class="key"></span> Community lab<br>
+      <span class="key k-cowork"></span> Coworking lab<br>
+      <span class="key k-incubator"></span> Incubator, university incubator, or accelerator<br>
+      <span class="key k-park"></span> Science park, shared facility, or cloud lab<br>
+      <span class="key" style="background:#00d4ff"></span> New submission from a visitor
     </p>
-    <h3 style="color:var(--orange);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:8px;">Sources</h3>
-    <ul style="font-size:11px;color:var(--text-dim);line-height:1.7;list-style:none;padding-left:0;margin-bottom:14px;">
-      <li>▸ <a href="https://htgaa.org/" target="_blank" rel="noopener noreferrer" style="color:var(--acid);text-decoration:none;">HTGAA</a> global nodes (MIT Media Lab)</li>
-      <li>▸ <a href="https://diybio.org/local/" target="_blank" rel="noopener noreferrer" style="color:var(--acid);text-decoration:none;">DIYbio.org</a> local labs list</li>
-      <li>▸ <a href="https://sphere.diybio.org/" target="_blank" rel="noopener noreferrer" style="color:var(--acid);text-decoration:none;">DIYbiosphere</a> curated lab repository</li>
-      <li>▸ <a href="https://biopunklab.com/global-map" target="_blank" rel="noopener noreferrer" style="color:var(--acid);text-decoration:none;">Biopunk Lab</a> global map</li>
-      <li>▸ Community submissions</li>
-      <li>▸ Web research for labs opened 2023+</li>
+    <h3>Status</h3>
+    <p>
+      <span style="color:var(--acid);font-weight:700;">●</span> <strong>Active</strong>: we found activity from 2025 or 2026, or a live page that takes applications<br>
+      <span style="color:var(--text-dim);font-weight:700;">◌</span> <strong>Unverified</strong>: we could not confirm that it takes people now<br>
+      <span style="color:var(--orange);font-weight:700;">⬡</span> <strong>Dormant</strong>: the group exists, but shows no recent activity<br>
+      <span style="color:var(--danger);font-weight:700;">✕</span> <strong>Dead</strong>: closed, or the site no longer belongs to the lab
+    </p>
+    <h3>Sources</h3>
+    <ul>
+      <li>Survey of operator pages, brochures, and price lists, December 2026</li>
+      <li><a href="https://htgaa.org/" target="_blank" rel="noopener noreferrer">HTGAA</a> global nodes (MIT Media Lab)</li>
+      <li><a href="https://diybio.org/local/" target="_blank" rel="noopener noreferrer">DIYbio.org</a> local labs list</li>
+      <li><a href="https://sphere.diybio.org/" target="_blank" rel="noopener noreferrer">DIYbiosphere</a></li>
+      <li><a href="https://biopunklab.com/global-map" target="_blank" rel="noopener noreferrer">Biopunk Lab</a> global map</li>
+      <li>Submissions from visitors</li>
     </ul>
-    <h3 style="color:var(--orange);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:8px;">Legend — Source</h3>
-    <p style="font-size:11px;line-height:1.7;">
-      <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--acid);margin-right:6px;vertical-align:middle;"></span> DIYbio / general community lab<br>
-      <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--orange);margin-right:6px;vertical-align:middle;"></span> HTGAA node<br>
-      <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#00d4ff;margin-right:6px;vertical-align:middle;"></span> Community-submitted
-    </p>
-    <h3 style="color:var(--orange);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;margin:14px 0 8px;">Legend — Activity Status</h3>
-    <p style="font-size:11px;line-height:1.7;">
-      <span style="color:var(--acid);font-weight:700;">●</span> <strong>Active</strong> — verified activity since 2023<br>
-      <span style="color:var(--text-dim);font-weight:700;">◌</span> <strong>Unverified</strong> — could not confirm status (often FB/Google Groups)<br>
-      <span style="color:var(--orange);font-weight:700;">⬡</span> <strong>Dormant</strong> — last activity pre-2023 but site/org still extant<br>
-      <span style="color:var(--danger);font-weight:700;">✕</span> <strong>Dead</strong> — 404, hijacked domain, or removed group
-    </p>
-    <h3 style="color:var(--orange);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;margin:14px 0 8px;">Notes</h3>
-    <p style="font-size:10.5px;color:var(--text-dim);line-height:1.6;">
-      Activity statuses come from a May 2026 verification pass: we checked about 40 labs individually through web fetch and search. URL-pattern heuristics classified the rest. Click any marker to see the evidence cited for its status. If you spot stale data, submit a correction with the same lab name and we'll merge it.
-    </p>
-    <p style="font-size:10px;color:var(--text-dim);line-height:1.6;margin-top:14px;border-top:1px solid var(--border);padding-top:14px;">
-      Geocoding via OpenStreetMap Nominatim, with Open-Meteo as backup. Map tiles via OSM. Built for the Biopunk community.
+    <h3>Limits</h3>
+    <ul>
+      <li>Prices and openings change. Confirm with the lab before you plan around them.</li>
+      <li>Some big markets print few prices, so many entries show an estimate or no price.</li>
+      <li>China, Latin America, Africa, and the Gulf have more labs than we found.</li>
+      <li>Some points mark the city and not the building. The Evidence line tells you which.</li>
+    </ul>
+    <p>If you see a mistake, send a correction in the Submit tab with the same lab name.</p>
+    <p style="font-size:10px;color:var(--text-dim);margin-top:14px;border-top:1px solid var(--border);padding-top:14px;">
+      Positions come from OpenStreetMap Nominatim, Open-Meteo, and <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a> (CC BY 4.0). Map tiles come from OpenStreetMap. Built for the Biopunk community.
     </p>
   </div>
 </aside>
 
 <header id="topbar">
-  <h1>GLOBAL BIOLAB ATLAS <span class="slash">//</span> <span class="sub">v1.0 · live · community-driven</span></h1>
+  <h1>GLOBAL BIOLAB ATLAS <span class="slash">//</span> <span class="sub">v2.0 · live · community-driven</span></h1>
   <div class="stats">
     <div class="stat"><span class="n" id="stat-total">0</span><span class="l">Labs Mapped</span></div>
     <div class="stat"><span class="n" id="stat-countries">0</span><span class="l">Countries</span></div>
     <div class="stat"><span class="n" id="stat-visible">0</span><span class="l">Visible Now</span></div>
-    <div class="stat"><span class="n" id="stat-community">0</span><span class="l">Community Adds</span></div>
+    <div class="stat"><span class="n" id="stat-priced">0</span><span class="l">Sourced Prices</span></div>
   </div>
   <button type="button" class="theme-toggle" id="theme-toggle" title="Toggle light / dark theme" aria-pressed="false" aria-label="Switch to light theme">
     <span class="moon">☾</span><span class="sun">☼</span>
@@ -857,9 +1036,8 @@
   <div class="badge">LIVE</div>
 </header>
 
-<main id="map" aria-label="World map of community biolabs"></main>
+<main id="map" aria-label="World map of labs with bench space"></main>
 
-<script type="application/json" id="lab-data">[{"name":"Biopunk Lab","city":"San Francisco","region":"USA-WEST","country":"USA","lat":37.7813,"lng":-122.4089,"url":"https://biopunklab.com/","sources":["HTGAA","Biopunk"],"founded":2024,"desc":"Open-access biolab community at Frontier Tower. Working toward BSL-2.","status":"active","lastSeen":2026,"statusEvidence":"HTGAA 2026 node; Frontier Tower; BSL-2","capabilities":["tissue-culture","bsl2"]},{"name":"BioClub Tokyo","city":"Tokyo","region":"Asia","country":"Japan","lat":35.6762,"lng":139.6503,"url":"https://htgaa.bioclub.tokyo/","sources":["HTGAA","DIYbio"],"desc":"Community biolab in Tokyo. HTGAA Asia node.","status":"active","lastSeen":2026,"statusEvidence":"HTGAA 2026 node","capabilities":["tissue-culture"]},{"name":"BUGSS","city":"Baltimore","region":"USA-EAST","country":"USA","lat":39.2904,"lng":-76.6122,"url":"https://bugssonline.org/","sources":["HTGAA","DIYbio"],"founded":2012,"desc":"Baltimore Underground Science Space. Pillar of the US East Coast DIYbio scene.","status":"active","lastSeen":2026,"statusEvidence":"HTGAA 2026 node","capabilities":["tissue-culture"]},{"name":"ChiTownBio","city":"Chicago","region":"USA-EAST","country":"USA","lat":41.8781,"lng":-87.6298,"url":"https://chitownbio.org/","sources":["HTGAA","DIYbio"],"desc":"Chicago community biolab.","status":"active","lastSeen":2026,"statusEvidence":"HTGAA 2026 node","capabilities":["tissue-culture"]},{"name":"Designer Cells Lab","city":"Seoul","region":"Asia","country":"South Korea","lat":37.5665,"lng":126.978,"url":"https://designercells.yonsei.ac.kr/","sources":["HTGAA"],"desc":"HTGAA node at Yonsei University.","status":"active","lastSeen":2026,"statusEvidence":"HTGAA 2026 node","capabilities":["tissue-culture"]},{"name":"Chory Lab (Duke)","city":"Durham","region":"USA-EAST","country":"USA","lat":36.0014,"lng":-78.9382,"url":"https://www.chorylab.com/","sources":["HTGAA"],"desc":"HTGAA node at Duke University.","status":"active","lastSeen":2026,"statusEvidence":"HTGAA 2026 node","capabilities":["tissue-culture"]},{"name":"Genspace","city":"Brooklyn","region":"USA-EAST","country":"USA","lat":40.6877,"lng":-73.9799,"url":"https://www.genspace.org/","sources":["HTGAA","DIYbio"],"founded":2010,"desc":"World's first community biology lab. Founded by Ellen Jorgensen. BSL-1 facility.","status":"active","lastSeen":2026,"statusEvidence":"Microbial Reef launched June 2024; active programs","capabilities":["tissue-culture"]},{"name":"Hartnell College","city":"Salinas","region":"USA-WEST","country":"USA","lat":36.6777,"lng":-121.6555,"url":"https://test-site-k12.my.canva.site/htgaa26hartnellcf","sources":["HTGAA"],"desc":"HTGAA node at Hartnell Community College.","status":"active","lastSeen":2026,"statusEvidence":"HTGAA 2026 node","capabilities":["tissue-culture"]},{"name":"Iowa State (Jarboe Lab)","city":"Ames","region":"USA-EAST","country":"USA","lat":42.0308,"lng":-93.6319,"url":"https://jarboe.cbe.iastate.edu/","sources":["HTGAA"],"desc":"HTGAA node at Iowa State University.","status":"active","lastSeen":2026,"statusEvidence":"HTGAA 2026 node","capabilities":["tissue-culture"]},{"name":"Lifefabs Institute","city":"London","region":"Europe","country":"UK","lat":51.5295,"lng":-0.1276,"url":"https://lifefabs.bio/","sources":["HTGAA"],"founded":2024,"desc":"UK's first open-access biofabrication research institute. Camden. Hosts HTGAA UK.","status":"active","lastSeen":2025,"statusEvidence":"Founded June 2024; UK HTGAA host","capabilities":["tissue-culture"]},{"name":"Ottawa Bio Science (Specyal)","city":"Ottawa","region":"Americas","country":"Canada","lat":45.4215,"lng":-75.6972,"url":"https://specyal.com/","sources":["HTGAA","DIYbio"],"desc":"Community biolab in Ottawa.","status":"active","lastSeen":2026,"statusEvidence":"HTGAA 2026 node","capabilities":["tissue-culture"]},{"name":"SynBio USFQ","city":"Quito","region":"Americas","country":"Ecuador","lat":-0.1807,"lng":-78.4678,"url":"https://www.instagram.com/htgaa_latinamerica","sources":["HTGAA"],"desc":"HTGAA Latin America node at Universidad San Francisco de Quito.","status":"active","lastSeen":2026,"statusEvidence":"HTGAA Latin America 2026 node","capabilities":["tissue-culture"]},{"name":"Victoria Makerspace","city":"Victoria","region":"Americas","country":"Canada","lat":48.4284,"lng":-123.3656,"url":"https://makerspace.ca/","sources":["HTGAA","DIYbio"],"desc":"Community makerspace with biolab. HTGAA node.","status":"active","lastSeen":2026,"statusEvidence":"HTGAA 2026 node","capabilities":["tissue-culture"]},{"name":"William & Mary (Saha Lab)","city":"Williamsburg","region":"USA-EAST","country":"USA","lat":37.2707,"lng":-76.7075,"url":"https://sites.google.com/view/sahalab/home","sources":["HTGAA"],"desc":"HTGAA node at the College of William & Mary.","status":"active","lastSeen":2026,"statusEvidence":"HTGAA 2026 node","capabilities":["tissue-culture"]},{"name":"Asheville DIYBio","city":"Asheville","region":"USA-EAST","country":"USA","lat":35.5951,"lng":-82.5515,"url":"https://www.meetup.com/Asheville-DIYBio/","sources":["DIYbio"],"status":"dead","statusEvidence":"Meetup group not found","capabilities":[]},{"name":"Capital Area BioSpace","city":"Bethesda","region":"USA-EAST","country":"USA","lat":38.9847,"lng":-77.0947,"url":"http://www.meetup.com/CapitalAreaBioSpace/","sources":["DIYbio"],"status":"dead","statusEvidence":"Meetup group not found","capabilities":[]},{"name":"BosLab","city":"Boston","region":"USA-EAST","country":"USA","lat":42.3601,"lng":-71.0589,"url":"http://boslab.org/","sources":["DIYbio"],"desc":"Boston-area community biolab.","status":"active","lastSeen":2025,"statusEvidence":"Moved to Somerville Boynton Yards; 51 members; iGEM 2024+2025","capabilities":[]},{"name":"Biotech Without Borders","city":"Brooklyn","region":"USA-EAST","country":"USA","lat":40.6782,"lng":-73.9442,"url":"https://www.biotechwithoutborders.org","sources":["DIYbio"],"status":"active","lastSeen":2026,"statusEvidence":"WordPress 6.9.4; \u00a92019-2026","capabilities":["tissue-culture"]},{"name":"MIT DIYbio","city":"Cambridge","region":"USA-EAST","country":"USA","lat":42.3601,"lng":-71.0942,"url":"http://openwetware.org/wiki/MIT_DIYbio","sources":["DIYbio"],"status":"dormant","lastSeen":2009,"statusEvidence":"OpenWetWare wiki last edited Oct 2009","capabilities":[]},{"name":"Open BioLabs","city":"Charlottesville","region":"USA-EAST","country":"USA","lat":38.0293,"lng":-78.4767,"url":"http://openbiolabs.org","sources":["DIYbio"],"status":"dead","statusEvidence":"Server error \u2014 site gone","capabilities":[]},{"name":"DIYbio SC","city":"Columbia","region":"USA-EAST","country":"USA","lat":34.0007,"lng":-81.0348,"url":"https://www.facebook.com/diybiosc/","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Facebook-only listing \u2014 could not verify without login","capabilities":[]},{"name":"DIYbio Columbus","city":"Columbus","region":"USA-EAST","country":"USA","lat":39.9612,"lng":-82.9988,"url":"https://www.facebook.com/diybiocolumbus","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Facebook-only listing \u2014 could not verify without login","capabilities":[]},{"name":"Ronin Genetics","city":"Durham","region":"USA-EAST","country":"USA","lat":35.994,"lng":-78.8986,"url":"http://www.roningenetics.org/","sources":["DIYbio"],"status":"dormant","lastSeen":2020,"statusEvidence":"\u00a92020; last publication 2019","capabilities":[]},{"name":"Great Lakes Biotech","city":"Indianapolis","region":"USA-EAST","country":"USA","lat":39.7684,"lng":-86.1581,"url":"http://www.greatlakesbiotech.org/","sources":["DIYbio"],"status":"dead","statusEvidence":"HTTP 404","capabilities":[]},{"name":"DIY Neurotech","city":"Jackson","region":"USA-EAST","country":"USA","lat":32.2988,"lng":-90.1848,"url":"http://www.diyneurotech.com/","sources":["DIYbio"],"status":"dead","statusEvidence":"DNS does not resolve","capabilities":[]},{"name":"Trysci","city":"Kansas City","region":"USA-EAST","country":"USA","lat":39.0997,"lng":-94.5786,"url":"http://www.trysci.org/","sources":["DIYbio"],"status":"dead","statusEvidence":"DNS does not resolve","capabilities":[]},{"name":"KY Star Center","city":"Lexington","region":"USA-EAST","country":"USA","lat":38.0406,"lng":-84.5037,"url":"http://kystarcenter.weebly.com/","sources":["DIYbio"],"status":"dormant","lastSeen":2017,"statusEvidence":"No content post-2017","capabilities":[]},{"name":"DIYBio Madison","city":"Madison","region":"USA-EAST","country":"USA","lat":43.0731,"lng":-89.4012,"url":"http://www.meetup.com/diyBio-Madison/","sources":["DIYbio"],"status":"dead","statusEvidence":"Meetup group not found","capabilities":[]},{"name":"HeatSync Labs","city":"Mesa","region":"USA-WEST","country":"USA","lat":33.4152,"lng":-111.8315,"url":"https://www.heatsynclabs.org/","sources":["DIYbio"],"desc":"Hackerspace with biolab in Mesa.","status":"active","lastSeen":2026,"statusEvidence":"\u00a92026; 100+ active members","capabilities":[]},{"name":"MN DIYBio","city":"Minneapolis","region":"USA-EAST","country":"USA","lat":44.9778,"lng":-93.265,"url":"http://www.meetup.com/MN-diyBio/","sources":["DIYbio"],"status":"dead","statusEvidence":"Meetup group not found","capabilities":[]},{"name":"Biohackers NYC","city":"New York","region":"USA-EAST","country":"USA","lat":40.7128,"lng":-74.006,"url":"http://www.meetup.com/Biohackers-NYC/","sources":["DIYbio"],"status":"dead","statusEvidence":"Meetup group not found","capabilities":[]},{"name":"Harlem Biospace","city":"New York","region":"USA-EAST","country":"USA","lat":40.8116,"lng":-73.9465,"url":"http://harlembiospace.com/","sources":["DIYbio"],"status":"active","lastSeen":2025,"statusEvidence":"Hb@Mink launched Aug 2024","capabilities":["tissue-culture"]},{"name":"Biologik Labs","city":"Norfolk","region":"USA-EAST","country":"USA","lat":36.8508,"lng":-76.2859,"url":"http://www.biologiklabs.org/","sources":["DIYbio"],"status":"dead","statusEvidence":"HTTP 500","capabilities":[]},{"name":"FamiLAB","city":"Orlando","region":"USA-EAST","country":"USA","lat":28.5383,"lng":-81.3792,"url":"https://familab.org/","sources":["DIYbio"],"status":"active","lastSeen":2026,"statusEvidence":"Feb 2026 newsletter; Makerfaire 2025","capabilities":[]},{"name":"Tri-DIYbio","city":"Research Triangle Park","region":"USA-EAST","country":"USA","lat":35.8989,"lng":-78.8636,"url":"http://www.tridiybio.org/","sources":["DIYbio"],"status":"active","lastSeen":2024,"statusEvidence":"3rd Sunday meetings; references 2023 papers","capabilities":[]},{"name":"Indie Lab RVA","city":"Richmond","region":"USA-EAST","country":"USA","lat":37.5407,"lng":-77.436,"url":"http://rva.indielab.co/","sources":["DIYbio"],"desc":"Community lab in Richmond, VA.","status":"dead","statusEvidence":"HTTP 403; was Richmond VA community lab","capabilities":[]},{"name":"BioBlaze","city":"St. Charles","region":"USA-EAST","country":"USA","lat":41.9136,"lng":-88.3091,"url":"https://www.bioblaze.org/","sources":["DIYbio"],"status":"dead","statusEvidence":"HTTP 404","capabilities":[]},{"name":"Prophase Bio Studios","city":"Austin","region":"USA-WEST","country":"USA","lat":30.2672,"lng":-97.7431,"url":"http://prophasebiostudios.org/","sources":["DIYbio"],"status":"dead","statusEvidence":"HTTP 500","capabilities":[]},{"name":"Berkeley BioLabs","city":"Berkeley","region":"USA-WEST","country":"USA","lat":37.8716,"lng":-122.2727,"url":"http://berkeleybiolabs.com/","sources":["DIYbio"],"status":"dormant","lastSeen":2016,"statusEvidence":"Static page; images from 2016","capabilities":[]},{"name":"Biotech and Beyond","city":"Carlsbad","region":"USA-WEST","country":"USA","lat":33.1581,"lng":-117.3506,"url":"http://biotechnbeyond.com/","sources":["DIYbio"],"status":"dormant","lastSeen":2020,"statusEvidence":"\u00a92020; last news 2019","capabilities":[]},{"name":"High Plains Biohackers","city":"Cheyenne","region":"USA-WEST","country":"USA","lat":41.14,"lng":-104.8202,"url":"http://www.meetup.com/High-Plains-Biohackers/","sources":["DIYbio"],"status":"dormant","statusEvidence":"Meetup URL \u2014 group likely removed (pattern confirmed for similar listings)","capabilities":[]},{"name":"Dallas Makerspace","city":"Dallas","region":"USA-WEST","country":"USA","lat":32.7767,"lng":-96.797,"url":"https://dallasmakerspace.org/","sources":["DIYbio"],"status":"active","lastSeen":2026,"statusEvidence":"May 2026 newsletter; monthly cadence","capabilities":[]},{"name":"Brightwork CoResearch","city":"Houston","region":"USA-WEST","country":"USA","lat":29.7604,"lng":-95.3698,"url":"http://www.brightworkcoresearch.com/","sources":["DIYbio"],"status":"dead","statusEvidence":"Domain hijacked by casino site","capabilities":[]},{"name":"La Jolla Library Bio Lab","city":"La Jolla","region":"USA-WEST","country":"USA","lat":32.8328,"lng":-117.2713,"url":"http://lajollalibrary.org/your-library/bio-lab/","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Not individually verified in this pass","capabilities":[]},{"name":"Biodidact","city":"Los Alamos","region":"USA-WEST","country":"USA","lat":35.8881,"lng":-106.3031,"url":"http://biodidact.net/","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Not individually verified in this pass","capabilities":[]},{"name":"The Lab for Adventurous Biology (L4B)","city":"Los Angeles","region":"USA-WEST","country":"USA","lat":34.0522,"lng":-118.2437,"url":"http://www.thel4b.com/","sources":["DIYbio"],"status":"dead","statusEvidence":"Site empty body","capabilities":[]},{"name":"Counter Culture Labs","city":"Oakland","region":"USA-WEST","country":"USA","lat":37.8044,"lng":-122.2711,"url":"http://counterculturelabs.org/","sources":["DIYbio"],"founded":2012,"desc":"Oakland's community-supported microbiology makerspace at Omni Commons.","status":"active","lastSeen":2025,"statusEvidence":"Monthly third-Wednesday socials; active Meetup","capabilities":["tissue-culture"]},{"name":"Luna Landing","city":"San Diego","region":"USA-WEST","country":"USA","lat":32.7157,"lng":-117.1611,"url":"http://lunalanding.org/","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Not individually verified in this pass","capabilities":[]},{"name":"DIYbio San Diego","city":"San Diego","region":"USA-WEST","country":"USA","lat":32.7157,"lng":-117.1611,"url":"http://www.meetup.com/DIYbio-San-Diego/","sources":["DIYbio"],"status":"dormant","statusEvidence":"Meetup URL \u2014 group likely removed (pattern confirmed for similar listings)","capabilities":[]},{"name":"WetLab","city":"San Diego","region":"USA-WEST","country":"USA","lat":32.7157,"lng":-117.1611,"url":"http://wetlab.org/","sources":["DIYbio"],"status":"dead","statusEvidence":"Site empty body","capabilities":[]},{"name":"IndieBio SF","city":"San Francisco","region":"USA-WEST","country":"USA","lat":37.7749,"lng":-122.4194,"url":"http://sf.indiebio.co/","sources":["DIYbio"],"status":"active","lastSeen":2026,"statusEvidence":"Rebranded SOSV SF/NY in 2026; same teams","capabilities":[]},{"name":"HiveBio","city":"Seattle","region":"USA-WEST","country":"USA","lat":47.6062,"lng":-122.3321,"url":"http://hivebio.org/","sources":["DIYbio"],"status":"dead","statusEvidence":"Domain hijacked by togel/casino site","capabilities":[]},{"name":"SoundBio","city":"Seattle","region":"USA-WEST","country":"USA","lat":47.6062,"lng":-122.3321,"url":"https://www.meetup.com/SoundBio/","sources":["DIYbio"],"status":"dormant","statusEvidence":"Meetup URL \u2014 group likely removed (pattern confirmed for similar listings)","capabilities":[]},{"name":"BioCurious","city":"Sunnyvale","region":"USA-WEST","country":"USA","lat":37.3688,"lng":-122.0363,"url":"http://biocurious.org/","sources":["DIYbio"],"founded":2010,"desc":"World's largest community lab space for biology. Silicon Valley.","status":"active","lastSeen":2026,"statusEvidence":"\u00a92026; dc.date.issued 2025-12-12","capabilities":["tissue-culture"]},{"name":"Brico.bio","city":"Montreal","region":"Americas","country":"Canada","lat":45.5017,"lng":-73.5673,"url":"http://brico.bio/","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Not individually verified in this pass","capabilities":[]},{"name":"Nelson BC DIYBio","city":"Nelson","region":"Americas","country":"Canada","lat":49.4928,"lng":-117.2948,"url":"http://nelson-bc-diybio.weebly.com/","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Not individually verified in this pass","capabilities":[]},{"name":"BioTown Ottawa","city":"Ottawa","region":"Americas","country":"Canada","lat":45.4215,"lng":-75.6972,"url":"http://biotown.ca/","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Not individually verified in this pass","capabilities":[]},{"name":"DIYbio Toronto","city":"Toronto","region":"Americas","country":"Canada","lat":43.6532,"lng":-79.3832,"url":"http://www.meetup.com/DIYbio-Toronto/","sources":["DIYbio"],"status":"dormant","statusEvidence":"Meetup URL \u2014 group likely removed (pattern confirmed for similar listings)","capabilities":[]},{"name":"DIYBio Vancouver","city":"Vancouver","region":"Americas","country":"Canada","lat":49.2827,"lng":-123.1207,"url":"http://www.meetup.com/DIYBio-Vancouver/","sources":["DIYbio"],"status":"dormant","statusEvidence":"Meetup URL \u2014 group likely removed (pattern confirmed for similar listings)","capabilities":[]},{"name":"Open Science Network","city":"Vancouver","region":"Americas","country":"Canada","lat":49.2827,"lng":-123.1207,"url":"http://www.opensciencenet.org/","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Not individually verified in this pass","capabilities":[]},{"name":"DIYbio Albacete","city":"Albacete","region":"Europe","country":"Spain","lat":38.9942,"lng":-1.8585,"url":"https://www.facebook.com/groups/ABiohacking/","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Facebook-only listing \u2014 could not verify without login","capabilities":[]},{"name":"Dutch DIY Bio","city":"Amsterdam","region":"Europe","country":"Netherlands","lat":52.3676,"lng":4.9041,"url":"http://www.meetup.com/Dutch-DIY-Bio/","sources":["DIYbio"],"status":"dormant","statusEvidence":"Meetup URL \u2014 group likely removed (pattern confirmed for similar listings)","capabilities":[]},{"name":"DIYBCN","city":"Barcelona","region":"Europe","country":"Spain","lat":41.3851,"lng":2.1734,"url":"http://www.diybcn.org/","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Not individually verified in this pass","capabilities":[]},{"name":"Biotinkering Berlin","city":"Berlin","region":"Europe","country":"Germany","lat":52.52,"lng":13.405,"url":"https://www.biotinkering-berlin.de/","sources":["DIYbio"],"status":"active","lastSeen":2026,"statusEvidence":"Same org as TOP e.V.","capabilities":[]},{"name":"top e.V. (Berlin)","city":"Berlin","region":"Europe","country":"Germany","lat":52.52,"lng":13.405,"url":"http://www.top-ev.de/","sources":["DIYbio"],"status":"active","lastSeen":2026,"statusEvidence":"Feb 2026 events; Berlin first DIY biolab","capabilities":[]},{"name":"BIOOK","city":"Bilbao","region":"Europe","country":"Spain","lat":43.263,"lng":-2.935,"url":"http://biook.org/","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Not individually verified in this pass","capabilities":[]},{"name":"DIYbio Bratislava","city":"Bratislava","region":"Europe","country":"Slovakia","lat":48.1486,"lng":17.1077,"url":"https://www.facebook.com/groups/diybiobratislava/about/","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Facebook-only listing \u2014 could not verify without login","capabilities":[]},{"name":"Open BioLab Brussels","city":"Brussels","region":"Europe","country":"Belgium","lat":50.8503,"lng":4.3517,"url":"http://www.openbiolab.be/","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Not individually verified in this pass","capabilities":[]},{"name":"BioDisplay Budapest","city":"Budapest","region":"Europe","country":"Hungary","lat":47.4979,"lng":19.0402,"url":"http://biodisplay.tyrell.hu/","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Not individually verified in this pass","capabilities":[]},{"name":"Biomakespace","city":"Cambridge","region":"Europe","country":"UK","lat":52.2053,"lng":0.1218,"url":"https://biomake.space/","sources":["DIYbio"],"desc":"Cambridge's first community-based open-access biolab on Biomedical Campus.","status":"dormant","lastSeen":2025,"statusEvidence":"UK company dissolved 3 June 2025","capabilities":[]},{"name":"Biologigaragen","city":"Copenhagen","region":"Europe","country":"Denmark","lat":55.6761,"lng":12.5683,"url":"http://biologigaragen.org/","sources":["DIYbio"],"status":"dead","statusEvidence":"Domain for sale ($710); Labitat wiki may persist","capabilities":[]},{"name":"DIYbio Ireland (Cork)","city":"Cork","region":"Europe","country":"Ireland","lat":51.8985,"lng":-8.4756,"url":"https://groups.google.com/forum/#!forum/diybio-ireland","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Google Groups \u2014 old format, likely inactive but not verified","capabilities":[]},{"name":"BioLab Eberswalde","city":"Eberswalde","region":"Europe","country":"Germany","lat":52.8347,"lng":13.8205,"url":"https://plattform.netzwerk-n.org/project/biolab-eberswalde-offenes-forschungsla/","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Not individually verified in this pass","capabilities":[]},{"name":"BioArt Lab Eindhoven","city":"Eindhoven","region":"Europe","country":"Netherlands","lat":51.4416,"lng":5.4697,"url":"http://bioartlab.com/","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Not individually verified in this pass","capabilities":[]},{"name":"DIYbio Erlangen (FAU FabLab)","city":"Erlangen","region":"Europe","country":"Germany","lat":49.5897,"lng":11.0048,"url":"https://fablab.fau.de/2017/10/workshop-series-diybio-erlangen-build-your-own-biotech-lab/","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Not individually verified in this pass","capabilities":[]},{"name":"Bioscope","city":"Geneva","region":"Europe","country":"Switzerland","lat":46.2044,"lng":6.1432,"url":"http://bioscope.ch/","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Not individually verified in this pass","capabilities":[]},{"name":"ReagentLab","city":"Ghent","region":"Europe","country":"Belgium","lat":51.0543,"lng":3.7174,"url":"http://reagentlab.org/","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Not individually verified in this pass","capabilities":[]},{"name":"OLGA (Graz)","city":"Graz","region":"Europe","country":"Austria","lat":47.0707,"lng":15.4395,"url":"https://realraum.at/wiki/doku.php?id=olga:olga","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Not individually verified in this pass","capabilities":[]},{"name":"DIYbio Groningen","city":"Groningen","region":"Europe","country":"Netherlands","lat":53.2194,"lng":6.5665,"url":"http://www.diybiogroningen.org","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Not individually verified in this pass","capabilities":[]},{"name":"Biotop Heidelberg","city":"Heidelberg","region":"Europe","country":"Germany","lat":49.3988,"lng":8.6724,"url":"http://www.biotop-heidelberg.de","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Not individually verified in this pass","capabilities":[]},{"name":"DIYbio Kiev","city":"Kyiv","region":"Europe","country":"Ukraine","lat":50.4501,"lng":30.5234,"url":"https://groups.google.com/forum/#!forum/diybio-kiev/","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Google Groups \u2014 old format, likely inactive but not verified","capabilities":[]},{"name":"Eprouvette","city":"Lausanne","region":"Europe","country":"Switzerland","lat":46.5197,"lng":6.6323,"url":"http://www.eprouvette.ch","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Not individually verified in this pass","capabilities":[]},{"name":"Hackuarium","city":"Renens","region":"Europe","country":"Switzerland","lat":46.5379,"lng":6.5876,"url":"http://wiki.hackuarium.ch/w/Main_Page","sources":["DIYbio"],"desc":"Long-running citizen science biolab near Lausanne.","status":"active","lastSeen":2026,"statusEvidence":"Wiki edited 18 May 2026; weekly Wed open hours; 2026 summer sampling","capabilities":[]},{"name":"London Biohackspace","city":"London","region":"Europe","country":"UK","lat":51.5074,"lng":-0.1278,"url":"https://biohackspace.org/","sources":["DIYbio"],"status":"active","desc":"Lab activities paused after London Hackspace lost lease Dec 2022.","lastSeen":2024,"statusEvidence":"Returned to operation via London Hackspace reopening at Park Royal July 2024","capabilities":[]},{"name":"London Hackspace","city":"London","region":"Europe","country":"UK","lat":51.5074,"lng":-0.1278,"url":"https://london.hackspace.org.uk/","sources":["DIYbio"],"status":"active","lastSeen":2024,"statusEvidence":"Reopened July 2024 at Park Royal; hosts biohacking workshops","capabilities":[]},{"name":"BioChanges London","city":"London","region":"Europe","country":"UK","lat":51.5074,"lng":-0.1278,"url":"http://www.meetup.com/BioChanges/","sources":["DIYbio"],"status":"dormant","statusEvidence":"Meetup URL \u2014 group likely removed (pattern confirmed for similar listings)","capabilities":[]},{"name":"MadLab DIYbio Manchester","city":"Manchester","region":"Europe","country":"UK","lat":53.4808,"lng":-2.2426,"url":"http://diybio.madlab.org.uk/","sources":["DIYbio"],"status":"uncertain","lastSeen":2023,"statusEvidence":"Parent MadLab org active, but dedicated DIYbio link dead and no clear recent bio activity","capabilities":[]},{"name":"SymbioLab Maribor","city":"Maribor","region":"Europe","country":"Slovenia","lat":46.5547,"lng":15.6459,"url":"http://irnas.eu/symbiolab.html","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Not individually verified in this pass","capabilities":[]},{"name":"DIYbio Minsk","city":"Minsk","region":"Europe","country":"Belarus","lat":53.9006,"lng":27.559,"url":"https://m.facebook.com/groups/802912887288168","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Facebook-only listing \u2014 could not verify without login","capabilities":[]},{"name":"BioHax Moscow","city":"Moscow","region":"Europe","country":"Russia","lat":55.7558,"lng":37.6173,"url":"http://vk.com/biohax","sources":["DIYbio"],"status":"uncertain","statusEvidence":"VK group \u2014 access restricted, status unknown","capabilities":[]},{"name":"Biogarage Munich","city":"Munich","region":"Europe","country":"Germany","lat":48.1351,"lng":11.582,"url":"http://biogarage.de/","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Not individually verified in this pass","capabilities":[]},{"name":"Biotecnologia Facil (Murcia)","city":"Murcia","region":"Europe","country":"Spain","lat":37.9922,"lng":-1.1307,"url":"https://biotecnologiafacil.com/","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Not individually verified in this pass","capabilities":[]},{"name":"DIYbio Namur","city":"Namur","region":"Europe","country":"Belgium","lat":50.4674,"lng":4.872,"url":"http://www.diybio.be/","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Not individually verified in this pass","capabilities":[]},{"name":"OpenGenX Nottingham","city":"Nottingham","region":"Europe","country":"UK","lat":52.9548,"lng":-1.1581,"url":"http://opengenx.wordpress.com/","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Not individually verified in this pass","capabilities":[]},{"name":"FabLab Digiscope Paris","city":"Paris","region":"Europe","country":"France","lat":48.8566,"lng":2.3522,"url":"https://fablabdigiscope.wordpress.com/","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Not individually verified in this pass","capabilities":[]},{"name":"La Paillasse","city":"Paris","region":"Europe","country":"France","lat":48.8566,"lng":2.3522,"url":"http://www.lapaillasse.org/","sources":["DIYbio"],"desc":"Influential Paris biohacker space and open science incubator.","status":"dead","statusEvidence":"Domain hijacked by US rifle scope retailer","capabilities":[]},{"name":"BRMlab Biolab Prague","city":"Prague","region":"Europe","country":"Czech Republic","lat":50.0755,"lng":14.4378,"url":"http://brmlab.cz/project/biolab","sources":["DIYbio"],"status":"active","lastSeen":2025,"statusEvidence":"Page modified 2025/09/01; planarian fieldwork 2023-2024; status=active","capabilities":[]},{"name":"BioNyfiken Stockholm","city":"Stockholm","region":"Europe","country":"Sweden","lat":59.3293,"lng":18.0686,"url":"http://www.bionyfiken.se/","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Not individually verified in this pass","capabilities":[]},{"name":"Hackteria","city":"Zurich","region":"Europe","country":"Switzerland","lat":47.3769,"lng":8.5417,"url":"http://hackteria.org/","sources":["DIYbio"],"desc":"International network for open-source biological art and DIY bio. CH/SI.","status":"active","lastSeen":2024,"statusEvidence":"Wiki last edited Feb 2024","capabilities":[]},{"name":"OpenWetLab Trento","city":"Trento","region":"Europe","country":"Italy","lat":46.07,"lng":11.119,"url":"http://www.openwetlab.it/","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Not individually verified in this pass","capabilities":[]},{"name":"BeINTO (Turin)","city":"Turin","region":"Europe","country":"Italy","lat":45.0703,"lng":7.6869,"url":"https://www.facebook.com/be.into.7","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Facebook-only listing \u2014 could not verify without login","capabilities":[]},{"name":"Biohacking Poland (Warsaw)","city":"Warsaw","region":"Europe","country":"Poland","lat":52.2297,"lng":21.0122,"url":"https://www.facebook.com/groups/BiohackingPoland/","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Facebook-only listing \u2014 could not verify without login","capabilities":[]},{"name":"F-Lab Bangkok","city":"Bangkok","region":"Asia","country":"Thailand","lat":13.7563,"lng":100.5018,"url":"http://f-lab.cc/","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Not individually verified in this pass","capabilities":[]},{"name":"Bio Bangla","city":"Dhaka","region":"Asia","country":"Bangladesh","lat":23.8103,"lng":90.4125,"url":"https://web.facebook.com/Bio-Bangla-432788627099510/","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Facebook-only listing \u2014 could not verify without login","capabilities":[]},{"name":"DIYbio Hong Kong","city":"Hong Kong","region":"Asia","country":"China","lat":22.3193,"lng":114.1694,"url":"http://www.meetup.com/DIYBIOHK/","sources":["DIYbio"],"status":"dormant","statusEvidence":"Meetup URL \u2014 group likely removed (pattern confirmed for similar listings)","capabilities":[]},{"name":"BioRiidl Mumbai","city":"Mumbai","region":"Asia","country":"India","lat":19.076,"lng":72.8777,"url":"http://www.bioriidl.org/","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Not individually verified in this pass","capabilities":[]},{"name":"BioLab Seoul","city":"Seoul","region":"Asia","country":"South Korea","lat":37.5665,"lng":126.978,"url":"https://www.facebook.com/biolabseoul/","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Facebook-only listing \u2014 could not verify without login","capabilities":[]},{"name":"Genomic Pub Suwon","city":"Suwon","region":"Asia","country":"South Korea","lat":37.2636,"lng":127.0286,"url":"http://www.en.genomicpub.org/","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Not individually verified in this pass","capabilities":[]},{"name":"DIYbio Singapore","city":"Singapore","region":"Asia","country":"Singapore","lat":1.3521,"lng":103.8198,"url":"http://diybiosingapore.wordpress.com/","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Not individually verified in this pass","capabilities":[]},{"name":"DIYbio Israel","city":"Tel Aviv","region":"Asia","country":"Israel","lat":32.0853,"lng":34.7818,"url":"https://groups.google.com/forum/?fromgroups#!forum/diybio-israel","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Google Groups \u2014 old format, likely inactive but not verified","capabilities":[]},{"name":"DIYbio Buenos Aires","city":"Buenos Aires","region":"Americas","country":"Argentina","lat":-34.6037,"lng":-58.3816,"url":"http://www.diybioba.org","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Not individually verified in this pass","capabilities":[]},{"name":"DIYbio Mexico","city":"Guanajuato","region":"Americas","country":"Mexico","lat":21.019,"lng":-101.2574,"url":"https://www.facebook.com/groups/DIYbioMexico/","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Facebook-only listing \u2014 could not verify without login","capabilities":[]},{"name":"DIYbio Lima","city":"Lima","region":"Americas","country":"Peru","lat":-12.0464,"lng":-77.0428,"url":"https://www.facebook.com/groups/547202812114071/","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Facebook-only listing \u2014 could not verify without login","capabilities":[]},{"name":"SyntechBio","city":"S\u00e3o Paulo","region":"Americas","country":"Brazil","lat":-23.5505,"lng":-46.6333,"url":"http://www.syntechbio.com/","sources":["DIYbio"],"founded":2012,"desc":"First biohacker space in Latin America (Univ. S\u00e3o Paulo).","status":"uncertain","statusEvidence":"Not individually verified in this pass","capabilities":[]},{"name":"Garoa Biohacking","city":"S\u00e3o Paulo","region":"Americas","country":"Brazil","lat":-23.5505,"lng":-46.6333,"url":"https://garoa.net.br/wiki/Biohacking/","sources":["DIYbio"],"status":"active","lastSeen":2026,"statusEvidence":"Garoa Hacker Clube events scheduled into May 2026; biology track listed","capabilities":[]},{"name":"SynBio Brasil","city":"S\u00e3o Paulo","region":"Americas","country":"Brazil","lat":-23.5505,"lng":-46.6333,"url":"http://synbiobrasil.org/","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Not individually verified in this pass","capabilities":[]},{"name":"DIYbio Auckland","city":"Auckland","region":"Oceania","country":"New Zealand","lat":-36.8485,"lng":174.7633,"url":"http://www.meetup.com/DIYbio-Auckland/","sources":["DIYbio"],"status":"dormant","statusEvidence":"Meetup URL \u2014 group likely removed (pattern confirmed for similar listings)","capabilities":[]},{"name":"Bioquisitive","city":"Melbourne","region":"Oceania","country":"Australia","lat":-37.8136,"lng":144.9631,"url":"https://www.bioquisitive.org.au/","sources":["DIYbio"],"desc":"Melbourne's community biolab.","status":"active","lastSeen":2025,"statusEvidence":"Moved to bioq.org.au; April 2025 news; weekly labs","capabilities":[]},{"name":"DIYbio Perth","city":"Perth","region":"Oceania","country":"Australia","lat":-31.9505,"lng":115.8605,"url":"https://www.facebook.com/diybioperth/","sources":["DIYbio"],"status":"uncertain","statusEvidence":"Facebook-only listing \u2014 could not verify without login","capabilities":[]},{"name":"BioHackOz Sydney","city":"Sydney","region":"Oceania","country":"Australia","lat":-33.8688,"lng":151.2093,"url":"http://www.meetup.com/biohackoz/","sources":["DIYbio"],"status":"dormant","statusEvidence":"Meetup URL \u2014 group likely removed (pattern confirmed for similar listings)","capabilities":[]},{"name":"BioHack UIO","city":"Quito","region":"Americas","country":"Ecuador","lat":-0.1807,"lng":-78.4678,"url":"https://sphere.diybio.org/labs/biohackuio/","sources":["DIYbio","Recent"],"founded":2022,"desc":"Independent community lab established 2022, registered as biotech S.A.S. 2024. Quito.","status":"active","lastSeen":2024,"statusEvidence":"Registered biotech S.A.S. 2024","capabilities":[]},{"name":"Hive BioLab","city":"Kumasi","region":"Africa","country":"Ghana","lat":6.6885,"lng":-1.6244,"url":"https://openbioeconomy.org/team/ghana-node/","sources":["Recent"],"desc":"Community biolab funded by Cambridge Open Bioeconomy Lab at Kumasi Hive. Produces low-cost molecular biology enzymes.","status":"active","lastSeen":2025,"statusEvidence":"Open Bioeconomy Lab partner; enzyme production","capabilities":[]},{"name":"bioPUNK.kitchen","city":"Potsdam","region":"Europe","country":"Germany","lat":52.3906,"lng":13.0645,"url":"https://biopunk.kitchen/","sources":["Recent"],"founded":2018,"desc":"DIY bio-lab at machBar fabLab inside freiLand cultural center. Open since 2018, active community.","status":"active","lastSeen":2024,"statusEvidence":"machBar Potsdam community; freiLand","capabilities":[]},{"name":"Biopunk House","city":"San Francisco","region":"USA-WEST","country":"USA","lat":37.7813,"lng":-122.4089,"url":"https://haus.fund/","sources":["Recent"],"founded":2025,"desc":"Biotech founder residency \u2014 15-bedroom house adjacent to Frontier Tower.","status":"active","lastSeen":2025,"statusEvidence":"15-BR residency adjacent Frontier Tower","capabilities":[]},{"name":"Art Science BLR","city":"Bangalore","country":"India","lat":13.111525,"lng":77.583126,"url":"http://artscienceblr.org/","desc":"Public Laboratory at the Srishi Intitute of Art, Design & Technology","sources":["DIYbiosphere"],"region":"Asia","founded":null,"status":"active","statusEvidence":"Feb 2024 \"Machines in the Field\" event at Srishti Institute confirmed","lastSeen":2024,"capabilities":[]},{"name":"Bio Foundry","city":"Alexandria","country":"Australia","lat":-33.904579,"lng":151.202014,"url":"http://foundry.bio/","desc":"Australia's first community lab for citizen scientists","sources":["DIYbiosphere"],"region":"Oceania","founded":2014,"status":"dead","statusEvidence":"LinkedIn: closed operations and deregistered February 2023","lastSeen":2023,"capabilities":[]},{"name":"Biomakers Lab Peru","city":"Lima","country":"Peru","lat":-12.2720956,"lng":-76.2710833,"url":"http://biomakerslab.wixsite.com/","desc":"","sources":["DIYbiosphere"],"region":"Americas","founded":2014,"status":"uncertain","statusEvidence":"Wix site still loads but no clear post-2023 activity confirmed","capabilities":[]},{"name":"BioTehna","city":"Ljubljana","country":"Slovenia","lat":46.042842,"lng":14.591224,"url":null,"desc":"","sources":["DIYbiosphere"],"region":"Europe","founded":2013,"status":"active","statusEvidence":"Feb 2025 BioAwaking study visit; Dec 2024 Bio Art Forum; Kersnikova Institute ongoing","lastSeen":2025,"capabilities":[]},{"name":"Bionest","city":"Irapuato","country":"Mexico","lat":20.6736,"lng":-101.3548,"url":"http://agrobioteg.org/","desc":"Biohacker Space by Agrobioteg","sources":["DIYbiosphere"],"region":"Americas","founded":2018,"status":"uncertain","statusEvidence":"AgroBioTeg.org \u2014 not individually verified","capabilities":[]},{"name":"DIYbioTech","city":"Longwood","country":"United States","lat":28.684971,"lng":-81.353101,"url":null,"desc":"","sources":["DIYbiosphere"],"region":"USA-EAST","founded":2013,"status":"uncertain","statusEvidence":"No website provided in source \u2014 status unknown","capabilities":[]},{"name":"Denver Biolabs","city":"Denver","country":"United States","lat":39.768852,"lng":-104.974551,"url":"http://denverbiolabs.com/","desc":"","sources":["DIYbiosphere"],"region":"USA-WEST","founded":2015,"status":"uncertain","statusEvidence":"Not individually verified","capabilities":[]},{"name":"Forma Labs","city":"Cork","country":"Ireland","lat":51.898617,"lng":-8.479665,"url":"http://formalabs.org/","desc":"","sources":["DIYbiosphere"],"region":"Europe","founded":2014,"status":"uncertain","statusEvidence":"Site referenced but no post-2023 activity confirmed","capabilities":[]},{"name":"GaudiLabs","city":"Lucerne","country":"Switzerland","lat":47.044967,"lng":8.308673,"url":"http://www.gaudi.ch/GaudiLabs/","desc":"","sources":["DIYbiosphere"],"region":"Europe","founded":null,"status":"active","statusEvidence":"Dec 2025 GOSH forum post by Urs Gaudenz; Oct 2024 Xenopia residency","lastSeen":2025,"capabilities":[]},{"name":"Just One Giant Lab","city":"","country":"France","lat":48.8566,"lng":2.3522,"url":"http://jogl.io/","desc":"We help sync humanity onto solving our most urgent & important problems using Open Science, Responsible Innovation & Continuous Learning","sources":["DIYbiosphere"],"region":"Europe","founded":2015,"status":"active","statusEvidence":"Oct 2024 Devpost platform update; app.jogl.io live","lastSeen":2024,"capabilities":[]},{"name":"[kat]alab Vienna","city":"","country":"","lat":48.2082,"lng":16.3738,"url":"http://katalab.at","desc":"Initiative for Open Science, Technology, Art and Education","sources":["DIYbiosphere"],"region":"Europe","founded":2017,"status":"uncertain","statusEvidence":"Not individually verified","capabilities":[]},{"name":"L'Eprouvette","city":"Lausanne","country":"Switzerland","lat":46.521464,"lng":6.575231,"url":"http://wp.unil.ch/mediationscientifique/activites/eprouvette","desc":"","sources":["DIYbiosphere"],"region":"Europe","founded":2005,"status":"active","statusEvidence":"Exhibitions running through August 2026; 2025 adult science programme","lastSeen":2026,"capabilities":[]},{"name":"La Paillase Sa\u00f4ne","city":"Villeurbanne","country":"France","lat":45.783892,"lng":4.884314,"url":"https://lapaillassaone.wordpress.com/","desc":"","sources":["DIYbiosphere"],"region":"Europe","founded":2015,"status":"uncertain","statusEvidence":"WordPress site referenced; not individually verified","capabilities":[]},{"name":"LifePatch","city":"Yogyakarta City","country":"Indonesia","lat":-7.795758,"lng":110.37708,"url":null,"desc":"Citizen Initiative in Art, Science and Technology","sources":["DIYbiosphere"],"region":"Asia","founded":null,"status":"active","statusEvidence":"Facebook post August 17, 2024 from Yogyakarta address","lastSeen":2024,"capabilities":[]},{"name":"Open Wetlab","city":"Amsterdam","country":"Netherlands","lat":52.37299,"lng":4.900237,"url":"https://waag.org/en/lab/open-wetlab","desc":"","sources":["DIYbiosphere"],"region":"Europe","founded":2012,"status":"active","statusEvidence":"Waag BioHack Academy 2025 started Feb 3, 2025","lastSeen":2025,"capabilities":[]},{"name":"PechBlenda Lab","city":"Barcelona","country":"Spain","lat":41.385064,"lng":2.173403,"url":"https://pechblenda.hotglue.me/","desc":"Laboratory of bioelectrochemical experimentations","sources":["DIYbiosphere"],"region":"Europe","founded":null,"status":"dormant","statusEvidence":"Founder bio: \"PECHBLENDA lab (2012-2017)\" \u2014 lab closed, network continues","lastSeen":2017,"capabilities":[]},{"name":"SoundBio Lab","city":"Seattle","country":"United States","lat":47.663503,"lng":-122.316011,"url":"https://sound.bio/","desc":"","sources":["DIYbiosphere"],"region":"USA-WEST","founded":2016,"status":"active","statusEvidence":"Biosensor project sessions through July 2026; current lab manager on-site","lastSeen":2026,"capabilities":[]},{"name":"Lambda Biolab","city":"Basel","country":"Switzerland","region":"Europe","lat":47.5596,"lng":7.5886,"url":"https://lambconsulting.bio/lambda-biolab","sources":["Recent"],"desc":"Basel's independent DIY molecular biology lab. BSL-1 facility with wet lab (cloning, cell lines, eLabFTW), dry lab (i9 workstation, RTX 4090, 3D printers), and community events.","status":"active","lastSeen":2026,"statusEvidence":"GitHub active 2026; lambconsulting.bio site live","founded":2022,"capabilities":["tissue-culture"]}]</script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   if (!window.L || typeof L.markerClusterGroup !== 'function') {
@@ -869,7 +1047,7 @@ document.addEventListener('DOMContentLoaded', function () {
     document.getElementById('map').appendChild(note);
     return;
   }
-/* Lab records live in #lab-data. Tiles start before boot() reads them. */
+/* Lab records live in /data/labs.json. Tiles start before boot() reads them. */
 
 /* ============================================================
    STORAGE — the submitter's own pending labs, kept per-browser.
@@ -956,13 +1134,35 @@ requestAnimationFrame(function () { requestAnimationFrame(boot); });
 /* ============================================================
    STATE
    ============================================================ */
+const TYPE_LABELS = {
+  'community-lab': 'Community lab', 'coworking-lab': 'Coworking lab', 'incubator': 'Incubator',
+  'university-incubator': 'University incubator', 'accelerator': 'Accelerator', 'science-park': 'Science park',
+  'shared-facility': 'Shared facility', 'cloud-lab': 'Cloud lab'
+};
+const TYPES = Object.keys(TYPE_LABELS);
+const TYPE_MARKER = {
+  'coworking-lab': 'k-cowork', 'incubator': 'k-incubator', 'university-incubator': 'k-incubator', 'accelerator': 'k-incubator',
+  'science-park': 'k-park', 'shared-facility': 'k-park', 'cloud-lab': 'k-park'
+};
+const PRICE_UNITS = { 'bench': 'per bench, per month', 'half-bench': 'per half bench, per month', 'lab-area': 'for 200 sq ft of lab, per month', 'membership': 'per member, per month', 'private-lab': 'per private lab, per month', 'desk': 'per desk, per month' };
+const PRICE_BASIS = {
+  published: 'Price from the operator', reported: 'Price from a third party',
+  derived: 'We worked this out from the published rent', estimate: 'Our estimate'
+};
+const UNIT_TAGS = { 'half-bench': ', half bench', 'membership': ', membership', 'private-lab': ', private lab', 'desk': ', desk', 'lab-area': ', 200 sq ft' };
+const LIST_PAGE = 120;
 let ALL_LABS = [];
 const STATE = {
   search: '',
-  sources: new Set(['HTGAA','DIYbio','DIYbiosphere','Biopunk','Recent','Community']),
+  sources: new Set(['HTGAA','DIYbio','DIYbiosphere','Biopunk','Recent','Community','Survey']),
   regions: new Set(['USA-EAST','USA-WEST','Americas','Europe','Asia','Africa','Oceania']),
   statuses: new Set(['active','uncertain']),
-  capabilities: new Set()
+  types: new Set(TYPES),
+  capabilities: new Set(),
+  maxPrice: null,
+  sourcedOnly: false,
+  sort: 'name',
+  shown: LIST_PAGE
 };
 const MARKERS = new Map(); // labId -> marker
 
@@ -972,12 +1172,24 @@ function placeLabel(lab) {
   return [lab.city, lab.country].map(s => (s || '').trim()).filter(Boolean).join(', ');
 }
 
-function primarySource(lab) {
-  if (lab.sources.includes('Community')) return 'Community';
-  if (lab.sources.includes('HTGAA')) return 'HTGAA';
-  if (lab.sources.includes('Biopunk')) return 'Biopunk';
-  if (lab.sources.includes('Recent')) return 'Recent';
-  return 'DIYbio';
+function labType(lab) { return TYPE_LABELS[lab.type] ? lab.type : 'community-lab'; }
+
+function usd(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+
+// "$900 to $1,400". Null when we hold no monthly price.
+function priceLabel(price) {
+  if (!price || price.lo == null) return null;
+  if (price.lo === 0 && !price.hi) return 'Free';
+  return price.hi != null && Math.round(price.hi) !== Math.round(price.lo) ? usd(price.lo) + ' to ' + usd(price.hi) : usd(price.lo);
+}
+function priceFilterable(lab) {
+  return !!(lab.price && lab.price.lo != null && !(STATE.sourcedOnly && lab.price.basis === 'estimate'));
+}
+
+function safeUrl(u) { return /^https?:\/\//i.test(u || '') ? escapeHtml(u) : ''; }
+function extLink(u, text, cls) {
+  const s = safeUrl(u);
+  return s ? '<a' + (cls ? ' class="' + cls + '"' : '') + ' href="' + s + '" target="_blank" rel="noopener noreferrer">' + text + '</a>' : '';
 }
 
 function markerClass(lab) {
@@ -985,10 +1197,8 @@ function markerClass(lab) {
   if (status === 'dead') return 'lab-marker dead';
   if (status === 'dormant') return 'lab-marker dormant';
   if (status === 'uncertain') return 'lab-marker uncertain';
-  // active
   if (lab.sources.includes('Community')) return 'lab-marker community';
-  if (lab.sources.includes('HTGAA')) return 'lab-marker htgaa';
-  return 'lab-marker';
+  return 'lab-marker ' + (TYPE_MARKER[labType(lab)] || '');
 }
 
 function makeIcon(lab) {
@@ -1000,29 +1210,54 @@ function makeIcon(lab) {
   });
 }
 
+const STATUS_INFO = {
+  'active':    { label: '● ACTIVE',     color: 'var(--acid)' },
+  'dormant':   { label: '⬡ DORMANT',    color: 'var(--orange)' },
+  'dead':      { label: '✕ DEAD',       color: 'var(--danger)' },
+  'uncertain': { label: '◌ UNVERIFIED', color: 'var(--text-dim)' }
+};
+
+function priceHtml(lab) {
+  const p = lab.price, label = priceLabel(p);
+  const extra = (lab.priceList || []).map(x =>
+    '<span>' + escapeHtml(x.text) + (x.url ? ' ' + extLink(x.url, '[source' + (x.year ? ' ' + x.year : '') + ']') : '') + '</span>').join('');
+  if (!label && !extra) return '';
+  if (!label) return '<div class="pop-price">' + extra + '</div>';
+  const est = p.basis === 'estimate', free = label === 'Free';
+  const note = est ? PRICE_BASIS.estimate + (p.from ? ', from ' + escapeHtml(p.from) : '') + '. Ask the lab for a quote.' : PRICE_BASIS[p.basis] + (p.year ? ', ' + p.year : '') + '.';
+  return '<div class="pop-price' + (est ? ' estimate' : '') + '"><b>' + (free ? '' : est ? 'About US' : 'US') + label + '</b>' +
+    '<span>' + (free ? '' : (PRICE_UNITS[p.unit] || 'per month') + '. ') + note + '</span>' + extra + '</div>';
+}
+
 function popupHtml(lab) {
-  const srcs = lab.sources.map(s => '<span class="ls ls-' + s + '">' + s + '</span>').join('');
-  const desc = lab.desc ? '<div class="pop-desc">' + escapeHtml(lab.desc) + '</div>' : '';
+  const srcs = lab.sources.map(s => '<span class="ls ls-' + escapeHtml(s) + '">' + escapeHtml(s) + '</span>').join('');
   const where = placeLabel(lab);
-  const founded = lab.founded ? ((where ? ' · ' : '') + 'Founded ' + lab.founded) : '';
-  const link = lab.url ? '<a class="pop-link" href="' + lab.url + '" target="_blank" rel="noopener noreferrer">VISIT ▶</a>' : '';
-  const status = lab.status || 'uncertain';
-  const statusInfo = {
-    'active':    {label: '● ACTIVE',     color: 'var(--acid)'},
-    'dormant':   {label: '⬡ DORMANT',    color: 'var(--orange)'},
-    'dead':      {label: '✕ DEAD',       color: 'var(--danger)'},
-    'uncertain': {label: '◌ UNVERIFIED', color: 'var(--text-dim)'}
-  }[status];
-  const lastSeen = lab.lastSeen ? ' (last seen ' + lab.lastSeen + ')' : '';
-  const evidence = lab.statusEvidence ? '<div style="font-size:9.5px;color:var(--text-dim);font-style:italic;margin-bottom:8px;">' + escapeHtml(lab.statusEvidence) + '</div>' : '';
-  const statusBlock = '<div style="color:' + statusInfo.color + ';font-size:10px;letter-spacing:0.1em;margin-bottom:4px;font-weight:700;">' + statusInfo.label + lastSeen + '</div>' + evidence;
+  const closed = lab.status === 'dead';
+  const info = STATUS_INFO[lab.status] || STATUS_INFO.uncertain;
+  const facts = [lab.bsl, lab.benches ? lab.benches + ' benches' : '', lab.minTerm ? 'Minimum term: ' + lab.minTerm : '', lab.founded ? 'Opened ' + lab.founded : ''].filter(Boolean);
+  const contact = [
+    lab.address ? escapeHtml(lab.address) : '',
+    lab.email ? '<a href="mailto:' + escapeHtml(lab.email) + '">' + escapeHtml(lab.email) + '</a>' : '',
+    lab.phone ? '<a href="tel:' + escapeHtml(lab.phone.replace(/[^+\d]/g, '')) + '">' + escapeHtml(lab.phone) + '</a>' : ''
+  ].filter(Boolean).join('<br>');
+  const refs = (lab.refs || []).map(u => { let host = u; try { host = new URL(u).hostname.replace(/^www\./, ''); } catch (e) {} return '<li>' + extLink(u, escapeHtml(host)) + '</li>'; }).join('');
   return (
     '<div class="pop-title">' + escapeHtml(lab.name) + '</div>' +
-    '<div class="pop-loc">' + escapeHtml(where) + founded + '</div>' +
-    statusBlock +
-    '<div class="pop-srcs">' + srcs + '</div>' +
-    desc +
-    link
+    '<div class="pop-loc">' + escapeHtml(where) + '</div>' +
+    '<div class="pop-kind">' + TYPE_LABELS[labType(lab)] + ' <span style="color:' + info.color + '">' + info.label + '</span></div>' +
+    (lab.desc ? '<div class="pop-desc">' + escapeHtml(lab.desc) + '</div>' : '') +
+    (closed ? '' : priceHtml(lab)) +
+    (lab.join && !closed ? '<div class="pop-h">How to get in</div><div class="pop-join">' + escapeHtml(lab.join) + '</div>' : '') +
+    (lab.who && !closed ? '<div class="pop-h">Who can join</div><div class="pop-join">' + escapeHtml(lab.who) + '</div>' : '') +
+    (contact && !closed ? '<div class="pop-h">Contact</div><div class="pop-contact">' + contact + '</div>' : '') +
+    (facts.length ? '<div class="pop-meta" style="margin:8px 0 0">' + escapeHtml(facts.join(' · ')) + '</div>' : '') +
+    '<div class="pop-actions">' + (closed ? '' : extLink(lab.applyUrl, 'Sign up ▶', 'pop-link')) +
+      (lab.url && lab.url !== lab.applyUrl ? extLink(lab.url, 'Website', 'pop-link' + (lab.applyUrl && !closed ? ' alt' : '')) : '') +
+      (!lab.applyUrl && !lab.url && lab.refs ? extLink(lab.refs[0], 'Source page', 'pop-link alt') : '') + '</div>' +
+    '<details class="pop-more"><summary>Evidence' + (lab.lastSeen ? ', last seen ' + lab.lastSeen : '') + '</summary>' +
+      (lab.statusEvidence ? '<p>' + escapeHtml(lab.statusEvidence) + '</p>' : '') + (refs ? '<ul>' + refs + '</ul>' : '') +
+      (lab.geo === 'city' ? '<p>The map point marks the city, not the building.</p>' : '') +
+      '<div class="pop-srcs" style="margin-top:6px">' + srcs + '</div></details>'
   );
 }
 
@@ -1034,23 +1269,30 @@ function escapeHtml(s) {
 /* ============================================================
    FILTERING & RENDERING
    ============================================================ */
+const fold = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+function searchText(lab) {
+  if (!lab._hay) lab._hay = fold([lab.name, lab.operator, lab.city, lab.admin, lab.country, TYPE_LABELS[labType(lab)], lab.desc].filter(Boolean).join(' '));
+  return lab._hay;
+}
+
 function isVisible(lab) {
   const status = lab.status || 'uncertain';
   if (!STATE.statuses.has(status)) return false;
   if (!STATE.regions.has(lab.region)) return false;
+  if (!STATE.types.has(labType(lab))) return false;
+  if (STATE.maxPrice != null && !(priceFilterable(lab) && lab.price.lo <= STATE.maxPrice)) return false;
+  if (STATE.sourcedOnly && lab.price && lab.price.basis === 'estimate') return false;
   // Source filter: a lab is shown if ANY of its sources is enabled
   const matchSrc = lab.sources.some(s => STATE.sources.has(s));
   if (!matchSrc) return false;
-  // Capability filter: if any capabilities are selected, lab must have at least one
+  // Capability filter: a lab must have every capability the visitor picks
   if (STATE.capabilities.size > 0) {
     const labCaps = lab.capabilities || [];
-    const matchCap = labCaps.some(c => STATE.capabilities.has(c));
-    if (!matchCap) return false;
+    if (![...STATE.capabilities].every(c => labCaps.includes(c))) return false;
   }
   if (STATE.search) {
-    const q = STATE.search.toLowerCase();
-    const hay = (lab.name + ' ' + lab.city + ' ' + lab.country + ' ' + (lab.desc || '')).toLowerCase();
-    if (!hay.includes(q)) return false;
+    const q = fold(STATE.search);
+    if (!q.split(/\s+/).every(w => searchText(lab).includes(w))) return false;
   }
   return true;
 }
@@ -1061,7 +1303,8 @@ function popupOptions() {
     maxWidth: small ? 260 : 320,
     maxHeight: small ? 260 : 360,
     autoPan: true,
-    autoPanPadding: L.point(16, 16)
+    autoPanPaddingTopLeft: L.point(56, 16),
+    autoPanPaddingBottomRight: L.point(16, 16)
   };
 }
 
@@ -1081,35 +1324,82 @@ function render() {
   renderList();
 }
 
+function sortLabs(list) {
+  // During a search, a lab whose name holds the text comes before one that only mentions it.
+  const q = fold(STATE.search || '');
+  const named = q ? new Set(list.filter(l => fold(l.name).includes(q))) : null;
+  const byName = (a, b) => (named ? named.has(b) - named.has(a) : 0) || a.name.localeCompare(b.name);
+  if (STATE.sort === 'price') {
+    const v = l => l.price && l.price.lo != null ? l.price.lo : Infinity;
+    return list.sort((a, b) => (v(a) === v(b) ? byName(a, b) : v(a) - v(b)));
+  }
+  if (STATE.sort === 'near') {
+    const c = map.getCenter();
+    const d = new Map(list.map(l => [l, c.distanceTo([l.lat, l.lng])]));
+    return list.sort((a, b) => d.get(a) - d.get(b));
+  }
+  return list.sort(byName);
+}
+
 function renderList() {
   const ul = document.getElementById('lablist');
-  const visible = ALL_LABS.filter(isVisible).sort((a,b) => a.name.localeCompare(b.name));
+  const visible = sortLabs(ALL_LABS.filter(isVisible));
+  document.getElementById('list-count').textContent = visible.length + (visible.length === 1 ? ' place' : ' places');
   if (visible.length === 0) {
     ul.innerHTML = '<div class="empty">No labs match your filters.</div>';
     return;
   }
-  ul.innerHTML = visible.map(lab => {
-    const srcs = lab.sources.map(s => '<span class="ls ls-' + s + '">' + s + '</span>').join('');
-    const statusCls = ' ' + (lab.status || 'uncertain');
+  ul.innerHTML = visible.slice(0, STATE.shown).map(lab => {
+    const label = priceLabel(lab.price), est = lab.price && lab.price.basis === 'estimate';
     return (
-      '<button type="button" class="lab-item' + statusCls + '" data-id="' + labId(lab) + '">' +
+      '<button type="button" class="lab-item ' + (lab.status || 'uncertain') + '" data-id="' + escapeHtml(labId(lab)) + '">' +
         '<span class="ln">' + escapeHtml(lab.name) + '</span>' +
         '<span class="lm">' + escapeHtml(placeLabel(lab)) + '</span>' +
-        '<span class="lsrc">' + srcs + '</span>' +
+        '<span class="lm">' + TYPE_LABELS[labType(lab)] + '</span>' +
+        (label && lab.status !== 'dead' ? '<span class="lp' + (est ? ' estimate' : '') + '">' + (est ? 'est. ' : '') + label + (label === 'Free' ? '' : ' a month') + (UNIT_TAGS[lab.price.unit] || '') + '</span>' : '') +
       '</button>'
     );
-  }).join('');
-  ul.querySelectorAll('.lab-item').forEach(el => {
-    el.addEventListener('click', () => {
-      const m = MARKERS.get(el.dataset.id);
-      if (!m) return;
-      // make sure the cluster doesn't hide it
-      cluster.zoomToShowLayer(m, () => {
-        m.openPopup();
-      });
-    });
-  });
+  }).join('') + (visible.length > STATE.shown ? '<button type="button" class="more-btn">Show ' + Math.min(LIST_PAGE, visible.length - STATE.shown) + ' more</button>' : '');
 }
+
+document.getElementById('lablist').addEventListener('click', e => {
+  if (e.target.closest('.more-btn')) {
+    STATE.shown += LIST_PAGE;
+    renderList();
+    return;
+  }
+  const item = e.target.closest('.lab-item');
+  const m = item && MARKERS.get(item.dataset.id);
+  // Open the cluster first so it does not hide the marker.
+  if (m) cluster.zoomToShowLayer(m, () => m.openPopup());
+});
+
+/* ============================================================
+   CSV — the labs that match the filters now
+   ============================================================ */
+const CSV_COLUMNS = {
+  name: l => l.name, kind: l => TYPE_LABELS[labType(l)], operator: l => l.operator, city: l => l.city, state: l => l.admin, country: l => l.country,
+  address: l => l.address, status: l => l.status, month_price_usd_low: l => l.price && l.price.lo, month_price_usd_high: l => l.price && l.price.hi,
+  price_unit: l => l.price && l.price.unit, price_basis: l => l.price && l.price.basis, estimate_from: l => l.price && l.price.from, price_detail: l => (l.priceList || []).map(p => p.text + (p.url ? ' <' + p.url + '>' : '')).join(' | '),
+  sign_up_url: l => l.applyUrl, website: l => l.url, email: l => l.email, phone: l => l.phone, how_to_get_in: l => l.join, who_can_join: l => l.who,
+  biosafety: l => l.bsl, capabilities: l => (l.capabilities || []).join(' '), minimum_term: l => l.minTerm, benches: l => l.benches, last_seen: l => l.lastSeen,
+  evidence: l => l.statusEvidence, references: l => (l.refs || []).join(' '), lat: l => l.lat, lng: l => l.lng
+};
+function csvCell(v) {
+  let s = v == null ? '' : String(v);
+  // A leading = + - @ makes a spreadsheet run the cell as a formula. Numbers stay as they are.
+  if (/^[=+\-@]/.test(s) && typeof v !== 'number') s = "'" + s;
+  return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+document.getElementById('csv-btn').addEventListener('click', () => {
+  const keys = Object.keys(CSV_COLUMNS);
+  const rows = sortLabs(ALL_LABS.filter(isVisible)).map(l => keys.map(k => csvCell(CSV_COLUMNS[k](l))).join(','));
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + keys.join(',') + '\n' + rows.join('\n')], { type: 'text/csv' }));
+  a.download = 'biolab-atlas.csv';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
 
 /* ============================================================
    STATS
@@ -1118,9 +1408,40 @@ function updateStats() {
   document.getElementById('stat-total').textContent = ALL_LABS.length;
   const countries = new Set(ALL_LABS.map(l => (l.country || '').trim()).filter(Boolean));
   document.getElementById('stat-countries').textContent = countries.size;
-  const community = ALL_LABS.filter(l => l.sources.includes('Community')).length;
-  document.getElementById('stat-community').textContent = community;
+  document.getElementById('stat-priced').textContent = ALL_LABS.filter(l => l.price && l.price.basis !== 'estimate').length;
 }
+
+/* ============================================================
+   GUIDE
+   Reads the estimate ranges back out of the lab data, so the table
+   always shows the numbers that the cards use.
+   ============================================================ */
+function renderGuidePrices() {
+  const rows = new Map();
+  ALL_LABS.forEach(l => {
+    const m = l.price && l.price.basis === 'estimate' && /^(\d+) .*? in (.+)$/.exec(l.price.from || '');
+    if (!m || l.price.unit === 'membership') return;
+    if (!rows.has(m[2])) rows.set(m[2], {});
+    rows.get(m[2])[l.price.unit] = priceLabel(l.price) + '<small>' + m[1] + ' prices</small>';
+  });
+  document.getElementById('guide-prices').innerHTML = '<table><thead><tr><th>Where</th><th>One bench</th><th>200 sq ft</th></tr></thead><tbody>' +
+    [...rows].sort((a, b) => a[0].localeCompare(b[0])).map(([place, r]) =>
+      '<tr><td>' + escapeHtml(place.charAt(0).toUpperCase() + place.slice(1)) + '</td><td>' + (r.bench || '') + '</td><td>' + (r['lab-area'] || '') + '</td></tr>').join('') +
+    '</tbody></table>';
+}
+
+document.querySelectorAll('.route-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    STATE.types = new Set(b.dataset.route.split(','));
+    document.querySelectorAll('#type-checks .chk').forEach(c => {
+      const on = STATE.types.has(c.dataset.type);
+      c.classList.toggle('on', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    render();
+    document.getElementById('tab-browse').click();
+  });
+});
 
 /* ============================================================
    UI EVENTS
@@ -1153,7 +1474,38 @@ document.querySelector('.tabs').addEventListener('keydown', (e) => {
 
 document.getElementById('search').addEventListener('input', e => {
   STATE.search = e.target.value.trim();
+  STATE.shown = LIST_PAGE;
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(render, 120);
+});
+let searchTimer;
+
+document.getElementById('sort').addEventListener('change', e => {
+  STATE.sort = e.target.value;
+  STATE.shown = LIST_PAGE;
+  renderList();
+});
+map.on('moveend', () => { if (STATE.sort === 'near') renderList(); });
+
+document.getElementById('max-price').addEventListener('change', e => {
+  STATE.maxPrice = e.target.value ? Number(e.target.value) : null;
   render();
+});
+document.getElementById('sourced-only').addEventListener('click', e => {
+  STATE.sourcedOnly = !STATE.sourcedOnly;
+  e.currentTarget.classList.toggle('on', STATE.sourcedOnly);
+  e.currentTarget.setAttribute('aria-pressed', STATE.sourcedOnly ? 'true' : 'false');
+  render();
+});
+
+document.querySelectorAll('#type-checks .chk').forEach(c => {
+  c.addEventListener('click', () => {
+    const on = c.classList.toggle('on');
+    c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (on) STATE.types.add(c.dataset.type);
+    else STATE.types.delete(c.dataset.type);
+    render();
+  });
 });
 
 document.querySelectorAll('#src-checks .chk').forEach(c => {
@@ -1203,7 +1555,14 @@ document.querySelectorAll('#cap-checks .chk').forEach(c => {
 document.getElementById('reset-filters').addEventListener('click', () => {
   STATE.search = '';
   document.getElementById('search').value = '';
-  STATE.sources = new Set(['HTGAA','DIYbio','DIYbiosphere','Biopunk','Recent','Community']);
+  STATE.sources = new Set(['HTGAA','DIYbio','DIYbiosphere','Biopunk','Recent','Community','Survey']);
+  STATE.types = new Set(TYPES);
+  STATE.maxPrice = null;
+  STATE.sourcedOnly = false;
+  STATE.shown = LIST_PAGE;
+  document.getElementById('max-price').value = '';
+  document.getElementById('sourced-only').classList.remove('on');
+  document.querySelectorAll('#type-checks .chk').forEach(c => c.classList.add('on'));
   STATE.regions = new Set(['USA-EAST','USA-WEST','Americas','Europe','Asia','Africa','Oceania']);
   STATE.statuses = new Set(['active','uncertain']);
   STATE.capabilities = new Set();
@@ -1343,6 +1702,10 @@ subForm.addEventListener('submit', async (e) => {
       url: val('sub-url') || undefined,
       desc: val('sub-desc') || undefined,
       founded: founded ? parseInt(founded, 10) : undefined,
+      type: document.getElementById('sub-type').value,
+      join: val('sub-join') || undefined,
+      email: val('sub-contact') || undefined,
+      priceList: val('sub-price') ? [{ text: val('sub-price') }] : undefined,
       capabilities,
       sources: ['Community'],
       status: 'uncertain',
@@ -1369,10 +1732,19 @@ subForm.addEventListener('submit', async (e) => {
    BOOT
    ============================================================ */
 async function boot() {
-  const LABS = JSON.parse(document.getElementById('lab-data').textContent);
+  let LABS = [];
+  try {
+    const r = await fetch('/data/labs.json');
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    LABS = await r.json();
+  } catch (err) {
+    console.error('lab data failed to load', err);
+    toast('The lab list did not load. Reload the page to try again.', true);
+  }
   const submissions = await getSubmissions();
   ALL_LABS = [...LABS, ...submissions];
   updateStats();
+  renderGuidePrices();
   render();
 }
 });
