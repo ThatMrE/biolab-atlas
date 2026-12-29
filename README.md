@@ -9,7 +9,7 @@ Interactive world map of places where you can rent, borrow, or share lab space: 
 - DIYbiosphere
 - Biopunk Lab global map
 
-**Current dataset:** 1,182 labs in 78 countries, with 215 sourced prices. The report in `reports/` explains the findings.
+**Current dataset:** 1,300 labs in 78 countries, with 273 sourced prices. The [report](reports/Global%20wet%20lab%20space%20directory.md) explains the findings.
 
 ## Netlify deploy
 
