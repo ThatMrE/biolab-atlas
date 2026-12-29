@@ -71,7 +71,7 @@ Basel shows the size of the gap. An empty shell there costs CHF 270 to 330 per s
 
 Per-person fees run $100 to $500 a month and desks $125 to $600. Together they add 60% to 94% to the bench price for a team of three. Deposits are mostly one month, and European sales tax adds 19% to 25% ([Labweave](https://labweave.co/blog/lab-bench-rent-cost)). BioLabs@NYU Langone shows the effect: a $3,100 bench plus $400 per person makes **$3,500 for one scientist** ([2025 brochure](https://www.biolabs.io/_files/ugd/749f3d_d93afe3e40d24684b8e20f001684a7c8.pdf)). Some extras surprise people. Pasadena Bio wants $2 million of liability cover and proof of $100,000 in funding ([Pasadena Bio](https://pasadenabio.org/wetlab/getting-started/)). Venture Center in Pune asks for six months in advance ([terms](https://venturecenter.co.in/docs/Bioincubator_Labs-Terms&Pricing.pdf)).
 
-Community labs cost far less because they sell shared access. The usual range is US$45 to US$75 a month in North America (16 prices) and US$25 to US$55 in Europe (7 prices) ([atlas data](../data/labs.json)). A dedicated bench inside a community lab costs about US$500, for example at BioCurious ([BioCurious](https://biocurious.org/membership/)) and BUGSS ([BUGSS](https://bugssonline.org/membership/entrepreneur/)). BioLab Lisboa opens free twice a month if you bring your own reagents ([BioLab Lisboa](https://biolablisboa.pt/open-days/)).
+Community labs cost far less because they sell shared access. The usual range is US$45 to US$80 a month in North America (16 prices) and US$25 to US$55 in Europe (7 prices) ([atlas data](../data/labs.json)). A dedicated bench inside a community lab costs about US$500, for example at BioCurious ([BioCurious](https://biocurious.org/membership/)) and BUGSS ([BUGSS](https://bugssonline.org/membership/entrepreneur/)). BioLab Lisboa opens free twice a month if you bring your own reagents ([BioLab Lisboa](https://biolablisboa.pt/open-days/)).
 
 ### Glutted hubs now cut prices, so ask
 
@@ -123,13 +123,13 @@ A "golden ticket" is a bench that a drug company pays for. LabCentral's version 
 
 These are the places where we found a clear way in, and in most cases a price. They are a starting set, not a ranking. Prices are US dollars a month for one bench unless the row says otherwise, and each links to its source. "None printed" means that you must ask. The full list sits in the [atlas data](../data/labs.json), with a CSV download on the atlas site.
 
-### Community labs: a form, an evening visit and about US$20 to US$135 a month
+### Community labs: a form, an evening visit and about US$20 to US$220 a month
 
 Prices here are memberships, not benches. All of these labs take individuals, and most hold members to level 1 work.
 
 | Place | Monthly price and basis | How to join | Contact |
 |---|---|---|---|
-| Genspace, Brooklyn | [50 to 100, published](https://www.genspace.org/high-school-students). Student and teacher rates, since we could not read the standard ones | [Apply online](https://www.genspace.org/join-the-lab), then a walkthrough | info@genspace.org |
+| Genspace, Brooklyn | [110 to 220, published](https://www.genspace.org/join-the-lab). Half price for students and teachers. A dedicated bench is 2,200 | [Apply online](https://www.genspace.org/join-the-lab), then a walkthrough | info@genspace.org |
 | BosLab, Somerville | [50, published](https://www.boslab.org/participate) | Monthly open house, then the [form](https://www.boslab.org/participate) | homosapiens@boslab.org |
 | ChiTownBio, Chicago | [75, published](https://opencollective.com/chitownbio) | Visit in open hours, then [subscribe](https://chitownbio.org/index.php/lab-membership/) | Page |
 | SoundBio Lab, Seattle | [25 to 135, published](https://www.sound.bio/membership-details). Independent projects need the top tier | Orientation tour on the second Monday, then [sign up](https://www.sound.bio/membership-details) | info@sound.bio |
